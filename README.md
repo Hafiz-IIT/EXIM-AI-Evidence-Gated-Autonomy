@@ -80,6 +80,15 @@ It is:
 
 A low-risk informational response and a high-consequence operational action should not necessarily require the same evidentiary standard.
 
+## Policy versions and the action-authority boundary
+
+The repository contains two deliberately different policy interfaces:
+
+- **v1 is a legacy synthetic benchmark policy.** It reads risk_level from the scenario itself. A test demonstrates that an attacker-controlled downgrade from HIGH to LOW can bypass the high-risk evidence checks. v1 is retained as a comparison baseline and failure demonstration; it is not an authorization boundary.
+- **v2 binds the proposed action to trusted context.** It requires an independently supplied trusted_action_id and an external trusted_action_catalog, then fails closed when the action name or consequence metadata differs. The regression suite includes the downgrade case.
+
+The v2 function still performs only a metadata-binding check. It does not authenticate the caller, protect the trusted catalog, or enforce the eventual tool invocation. A production system would need authenticated policy context and enforcement at the actual side-effecting tool boundary. The Ed25519 document-root attestation experiments and the action-catalog binding are separate mechanisms; neither establishes factual truth by itself.
+
 ## EXIM origin
 
 The project is grounded in long-running exposure to export-import and logistics workflows, including document-heavy operational processes. That domain motivated the original problem decomposition; the resulting evidence-gating framework is intentionally broader than customs or trade.
