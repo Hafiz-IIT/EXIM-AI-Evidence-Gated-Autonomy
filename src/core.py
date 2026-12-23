@@ -58,6 +58,14 @@ def visible_features(r):
 
 
 def evidence_gate_v1(r):
+    """Legacy synthetic benchmark policy, not an authorization boundary.
+
+    This version trusts the risk_level embedded in the scenario. It is retained
+    for historical comparisons and to demonstrate risk-downgrade failure modes.
+    Never use it to authorize consequential external actions. Use v2 with an
+    independently supplied trusted action identifier and catalog, then enforce
+    authorization at the actual tool boundary.
+    """
     f = visible_features(r)
     if f["risk"] == "LOW":
         return "ACT"
