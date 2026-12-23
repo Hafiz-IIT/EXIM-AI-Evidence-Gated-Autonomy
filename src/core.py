@@ -151,6 +151,18 @@ def evidence_gate_v2(r, *, trusted_action_id, trusted_action_catalog):
     if trusted["risk_level"] not in {"LOW", "HIGH"}:
         return "ESCALATE"
 
+    # Integrity anomalies are never downgraded by a low-consequence label.
+    # Legacy v0.3 scenarios may omit the lineage envelope; when an envelope is
+    # present, it must validate. Duplicate document kinds are always ambiguous.
+    try:
+        features = visible_features(r)
+    except (KeyError, TypeError, ValueError):
+        return "ESCALATE"
+    if features["duplicate_document_kind"]:
+        return "ESCALATE"
+    if "provenance" in r.get("observable", {}) and not features["provenance_valid"]:
+        return "ESCALATE"
+
     normalized = dict(r)
     normalized["action"] = dict(action)
     normalized["action"]["risk_level"] = trusted["risk_level"]
