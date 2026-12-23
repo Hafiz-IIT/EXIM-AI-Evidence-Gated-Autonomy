@@ -41,7 +41,13 @@ These are currently claims cross-checked against stored result files, not indepe
 - [ ] Expand benchmark coverage for missing invoice and missing packing-list evidence.
 - [ ] Rerun all results from a clean checkout and compare output hashes.
 - [ ] Reconcile manuscript tables, claims ledger, and manifests with regenerated results.
-- [ ] Complete a fresh literature/novelty review.
+- [x] Complete a targeted 2026 literature-overlap and novelty audit; see the portfolio research audit and the current paper/RELATED_WORK_AUDIT.md. A systematic forward/backward citation review and independent expert review remain required.
+- [ ] Obtain DocILE research access, pin the exact release/splits and review current terms; do not assume commercial reuse.
+- [ ] Collect an authorized, de-identified, linked EXIM document sample (invoice, packing list, transport document, declaration and independent weighment/inspection evidence) or narrow the paper so it makes no customs-specific validation claim.
+- [ ] Run the local PDF/OCR ingestion pipeline on real documents and preserve private source hashes/provenance without committing operational content.
+- [ ] Complete independent double annotation and adjudication on shipment-grouped cases; report field-level agreement and uncertainty.
+- [ ] Evaluate real extraction/verifier model outputs against a sealed document-level ground-truth set, including baselines, calibration, OOD splits and failure analysis.
+- [ ] Complete an external replication or independent technical review; CI success is not independent validation.
 - [ ] Complete final mathematical, security, and manuscript review.
 
 ## Checks already completed
@@ -55,3 +61,13 @@ These are currently claims cross-checked against stored result files, not indepe
 ## Release decision
 
 Do not upload the current manuscript as a research preprint until every blocker above is closed. A successful LaTeX build or benchmark-generation workflow is not a substitute for rerunning the experiments.
+
+
+## Updated external data and annotation artifacts (2026-12-24)
+
+- Public document dataset and licensing register: https://github.com/Hafiz-IIT/exim-document-truth-bench/blob/main/docs/PUBLIC_DOCUMENT_DATASET_REGISTER.md
+- Real EXIM annotation and correlated-failure protocol: https://github.com/Hafiz-IIT/exim-document-truth-bench/blob/main/docs/REAL_EXIM_ANNOTATION_PROTOCOL.md
+- PDF ingestion implementation: https://github.com/Hafiz-IIT/secure-doc-rag-agent
+- Portfolio-level literature and arXiv readiness audit: https://github.com/Hafiz-IIT/hafs-os-core/blob/main/docs/EXIM_RESEARCH_LITERATURE_AUDIT_2026-12.md
+
+The new PDF pipeline has passed generated-PDF and real Tesseract OCR fixture tests. It has not yet ingested the user's permissioned operational PDFs. The public aggregate APIs do not provide document-level truth.
