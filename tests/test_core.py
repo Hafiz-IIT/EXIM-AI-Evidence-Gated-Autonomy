@@ -51,6 +51,44 @@ class TrustedActionConsequenceTests(unittest.TestCase):
             "ESCALATE",
         )
 
+    def test_low_risk_action_cannot_bypass_explicit_provenance_corruption(self):
+        case = clean_high_risk_case()
+        case["observable"]["provenance"] = {
+            "integrity_status": "corrupted",
+            "document_set_sha256": "bad",
+        }
+        case["action"] = {
+            "name": "save_temporary_record",
+            **self.CATALOG["save_temporary_record"],
+        }
+        self.assertEqual(
+            evidence_gate_v2(
+                case,
+                trusted_action_id="save_temporary_record",
+                trusted_action_catalog=self.CATALOG,
+            ),
+            "ESCALATE",
+        )
+
+    def test_low_risk_action_cannot_bypass_duplicate_document_kinds(self):
+        case = clean_high_risk_case()
+        case["observable"]["document_instances"] = [
+            {"kind": "invoice", "id": "doc-1"},
+            {"kind": "invoice", "id": "doc-2"},
+        ]
+        case["action"] = {
+            "name": "save_temporary_record",
+            **self.CATALOG["save_temporary_record"],
+        }
+        self.assertEqual(
+            evidence_gate_v2(
+                case,
+                trusted_action_id="save_temporary_record",
+                trusted_action_catalog=self.CATALOG,
+            ),
+            "ESCALATE",
+        )
+
     def test_action_name_must_match_independent_authorization_context(self):
         case = clean_high_risk_case()
         case["action"] = {
