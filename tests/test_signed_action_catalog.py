@@ -97,5 +97,32 @@ class SignedActionCatalogTests(unittest.TestCase):
         ))
 
 
+    def test_authorization_nonce_is_single_use_when_replay_state_is_supplied(self):
+        token = authorize_action(
+            HIGH_ACTION, trusted_action_id=HIGH_ACTION["name"], manifest=self.manifest,
+            key=KEY, expected_catalog_version=VERSION, nonce="one-shot-test-nonce",
+        )
+        consumed = set()
+        self.assertTrue(verify_execution_binding(
+            token, invoked_action_id=HIGH_ACTION["name"],
+            current_catalog_version=VERSION, key=KEY, consumed_nonces=consumed,
+        ))
+        self.assertIn("one-shot-test-nonce", consumed)
+        self.assertFalse(verify_execution_binding(
+            token, invoked_action_id=HIGH_ACTION["name"],
+            current_catalog_version=VERSION, key=KEY, consumed_nonces=consumed,
+        ))
+
+    def test_missing_or_empty_authorization_nonce_is_rejected(self):
+        token = authorize_action(
+            HIGH_ACTION, trusted_action_id=HIGH_ACTION["name"], manifest=self.manifest,
+            key=KEY, expected_catalog_version=VERSION, nonce="",
+        )
+        self.assertFalse(verify_execution_binding(
+            token, invoked_action_id=HIGH_ACTION["name"],
+            current_catalog_version=VERSION, key=KEY,
+        ))
+
+
 if __name__ == "__main__":
     unittest.main()
