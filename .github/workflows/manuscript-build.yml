@@ -150,7 +150,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ega-reconstruction-v2-benchmark-v04
-          path: results/reconstruction_v2/
+          path: results/reconstruction_v2/smoke/
           if-no-files-found: error
           retention-days: 90
       - name: Compile manuscript
