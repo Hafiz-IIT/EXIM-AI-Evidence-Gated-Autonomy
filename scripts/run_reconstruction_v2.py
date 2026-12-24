@@ -15,6 +15,7 @@ import scripts.run_reconstruction_v1 as base
 base.BENCH = ROOT / "data" / "benchmark_v0.4"
 base.OUT = ROOT / "results" / "reconstruction_v2"
 OUT = base.OUT
+SMOKE = os.environ.get("EGA_SMOKE", "0") == "1"
 SENSITIVITY_LEVELS = {
     "verifier_accuracy": [0.75, 0.85, 0.93, 0.99],
     "retrieval_success": [0.70, 0.85, 0.92, 0.99],
@@ -134,6 +135,17 @@ def run_sensitivity(cases):
 
 
 def main():
+    global OUT, SENSITIVITY_LEVELS
+    if SMOKE:
+        base.N_SEEDS = 2
+        OUT = base.OUT / "smoke"
+        base.OUT = OUT
+        SENSITIVITY_LEVELS = {
+            "verifier_accuracy": [0.85, 0.99],
+            "retrieval_success": [0.85, 0.99],
+            "human_accuracy": [0.80, 0.98],
+            "escalation_available": [0.85, 1.00],
+        }
     OUT.mkdir(parents=True, exist_ok=True)
     cases = base.read_jsonl(base.BENCH / "cases.jsonl")
     if len(cases) != 1400:
@@ -149,6 +161,8 @@ def main():
     files = sorted(OUT.glob("*.csv"))
     manifest = {
         "protocol": "EGA reconstruction v2 on benchmark v0.4",
+        "run_mode": "smoke" if SMOKE else "full",
+        "smoke_only": SMOKE,
         "historical_reproduction": False,
         "benchmark_version": "0.4",
         "benchmark_records": len(cases),
