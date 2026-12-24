@@ -4,6 +4,9 @@ on:
     paths: ["paper/**","scripts/**","src/**","tests/**","results/**","experiments/**","data/**",".github/workflows/manuscript-build.yml","README.md","docs/**"]
   pull_request:
     paths: ["paper/**","scripts/**","src/**","tests/**","results/**","experiments/**","data/**",".github/workflows/manuscript-build.yml"]
+concurrency:
+  group: manuscript-build-${{ github.event_name }}-${{ github.event.pull_request.head.ref || github.ref_name }}
+  cancel-in-progress: true
 permissions:
   contents: read
   statuses: write
@@ -51,15 +54,40 @@ jobs:
           path: data/benchmark_v0.4/
           if-no-files-found: error
           retention-days: 90
-      - name: Build blinded human annotation packet
-        id: annotation_packet
-        run: python scripts/build_annotation_packet.py --per-family 10 --seed 20261123
-      - name: Upload blinded annotation packet (shareable files only)
-        if: always() && steps.annotation_packet.outcome == 'success'
+      - name: Run v4 claim-scoped evidence provenance experiments
+        id: evidence_provenance_v4
+        run: python scripts/run_evidence_provenance_v4.py
+      - name: Upload v4 evidence provenance outputs
+        if: always() && steps.evidence_provenance_v4.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
-          name: ega-independent-annotation-packet-v1
-          path: results/annotation_validation/shareable/
+          name: ega-evidence-provenance-v4
+          path: results/evidence_provenance_v4/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Run v5 dependency-ancestry witness experiments
+        id: dependency_graph_v5
+        run: python scripts/run_dependency_graph_v5.py
+      - name: Upload v5 dependency-graph outputs
+        if: always() && steps.dependency_graph_v5.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ega-dependency-graph-v5
+          path: results/dependency_graph_v5/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Prepare blinded Experiment 3 tasks (no model API calls)
+        id: exp3_prepare
+        run: python scripts/prepare_exp3_tasks.py --benchmark data/benchmark_v0.4/cases.jsonl --output results/exp3_real_models
+      - name: Verify Experiment 3 model-facing task blinding
+        id: exp3_blinding
+        run: python scripts/prepare_exp3_tasks.py --verify-only --output results/exp3_real_models
+      - name: Upload blinded Experiment 3 public tasks
+        if: always() && steps.exp3_prepare.outcome == 'success' && steps.exp3_blinding.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ega-exp3-blinded-public-tasks
+          path: results/exp3_real_models/public/
           if-no-files-found: error
           retention-days: 90
       - name: Run v0.4 reconstruction and sensitivity analysis
@@ -73,50 +101,6 @@ jobs:
             echo "RUNNER_V2_ERROR=$(tail -n 1 /tmp/ega-v2-runner.log | cut -c1-100)" >> "$GITHUB_ENV"
             exit "$CODE"
           fi
-      - name: Run retrieval quality and escalation fallback sensitivity
-        id: retrieval_sensitivity
-        run: python scripts/run_retrieval_quality_sensitivity.py
-      - name: Upload retrieval quality sensitivity outputs
-        if: always() && steps.retrieval_sensitivity.outcome == 'success'
-        uses: actions/upload-artifact@v4
-        with:
-          name: ega-retrieval-quality-sensitivity-v1
-          path: results/retrieval_quality_sensitivity/
-          if-no-files-found: error
-          retention-days: 90
-      - name: Run correlated common-cause retrieval, verifier and human sensitivity
-        id: correlated_sensitivity
-        run: python scripts/run_correlated_common_cause_sensitivity.py
-      - name: Upload correlated common-cause sensitivity outputs
-        if: always() && steps.correlated_sensitivity.outcome == 'success'
-        uses: actions/upload-artifact@v4
-        with:
-          name: ega-correlated-common-cause-sensitivity-v2
-          path: results/correlated_common_cause_sensitivity/
-          if-no-files-found: error
-          retention-days: 90
-      - name: Run action-consequence metadata spoof experiment
-        id: action_consequence
-        run: python scripts/run_action_consequence_spoof.py
-      - name: Upload action-consequence binding outputs
-        if: always() && steps.action_consequence.outcome == 'success'
-        uses: actions/upload-artifact@v4
-        with:
-          name: ega-action-consequence-binding-v1
-          path: results/action_consequence_binding/
-          if-no-files-found: error
-          retention-days: 90
-      - name: Run signed action-catalog and executor-binding threat experiment
-        id: signed_catalog
-        run: python scripts/run_signed_action_catalog_threats.py
-      - name: Upload signed action-catalog threat outputs
-        if: always() && steps.signed_catalog.outcome == 'success'
-        uses: actions/upload-artifact@v4
-        with:
-          name: ega-signed-action-catalog-threats-v1
-          path: results/signed_action_catalog_threats/
-          if-no-files-found: error
-          retention-days: 90
       - name: Run document-root attestation threat experiments
         id: document_root
         run: python scripts/run_document_root_attestation.py
@@ -126,6 +110,28 @@ jobs:
         with:
           name: ega-document-root-attestation-v1
           path: results/document_root_attestation/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Run four-authority evidence-trust v2 threat matrix
+        id: evidence_trust_v2
+        run: python scripts/run_evidence_trust_v2.py
+      - name: Upload evidence-trust v2 outputs
+        if: always() && steps.evidence_trust_v2.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ega-evidence-trust-v2
+          path: results/evidence_trust_v2/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Run v3 authenticated independent-witness quorum experiment
+        id: evidence_trust_v3
+        run: python scripts/run_evidence_trust_v3.py
+      - name: Upload evidence-trust v3 outputs
+        if: always() && steps.evidence_trust_v3.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ega-evidence-trust-v3
+          path: results/evidence_trust_v3/
           if-no-files-found: error
           retention-days: 90
       - name: Reproduce publication tables from checked-in historical result files
@@ -155,7 +161,6 @@ jobs:
           working_directory: paper
       - name: Publish execution status
         if: always() && github.event_name == 'push'
-        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           TEST_OUTCOME: ${{ steps.tests.outcome }}
@@ -167,23 +172,24 @@ jobs:
           RUNNER_ERROR: ${{ env.RUNNER_ERROR }}
           V04_GENERATE_OUTCOME: ${{ steps.v04_generate.outcome }}
           V04_VERIFY_OUTCOME: ${{ steps.v04_verify.outcome }}
-          ANNOTATION_PACKET_OUTCOME: ${{ steps.annotation_packet.outcome }}
           RUNNER_V2_OUTCOME: ${{ steps.runner_v2.outcome }}
           RUNNER_V2_ERROR: ${{ env.RUNNER_V2_ERROR }}
           DOCUMENT_ROOT_OUTCOME: ${{ steps.document_root.outcome }}
-          SIGNED_CATALOG_OUTCOME: ${{ steps.signed_catalog.outcome }}
-          ACTION_CONSEQUENCE_OUTCOME: ${{ steps.action_consequence.outcome }}
-          RETRIEVAL_OUTCOME: ${{ steps.retrieval_sensitivity.outcome }}
-          CORRELATED_SENSITIVITY_OUTCOME: ${{ steps.correlated_sensitivity.outcome }}
+          EXP3_PREPARE_OUTCOME: ${{ steps.exp3_prepare.outcome }}
+          EXP3_BLINDING_OUTCOME: ${{ steps.exp3_blinding.outcome }}
+          EVIDENCE_TRUST_V2_OUTCOME: ${{ steps.evidence_trust_v2.outcome }}
+          EVIDENCE_TRUST_V3_OUTCOME: ${{ steps.evidence_trust_v3.outcome }}
+          EVIDENCE_PROVENANCE_V4_OUTCOME: ${{ steps.evidence_provenance_v4.outcome }}
+          DEPENDENCY_GRAPH_V5_OUTCOME: ${{ steps.dependency_graph_v5.outcome }}
         run: |
-          if [ "$TEST_OUTCOME" = "success" ] && [ "$GENERATE_OUTCOME" = "success" ] && [ "$VERIFY_OUTCOME" = "success" ] && [ "$RUNNER_OUTCOME" = "success" ] && [ "$V04_GENERATE_OUTCOME" = "success" ] && [ "$V04_VERIFY_OUTCOME" = "success" ] && [ "$ANNOTATION_PACKET_OUTCOME" = "success" ] && [ "$RUNNER_V2_OUTCOME" = "success" ] && [ "$DOCUMENT_ROOT_OUTCOME" = "success" ] && [ "$SIGNED_CATALOG_OUTCOME" = "success" ] && [ "$ACTION_CONSEQUENCE_OUTCOME" = "success" ] && [ "$RETRIEVAL_OUTCOME" = "success" ] && [ "$CORRELATED_SENSITIVITY_OUTCOME" = "success" ] && [ "$TABLES_OUTCOME" = "success" ] && [ "$LATEX_OUTCOME" = "success" ]; then STATE=success; else STATE=failure; fi
+          if [ "$TEST_OUTCOME" = "success" ] && [ "$GENERATE_OUTCOME" = "success" ] && [ "$VERIFY_OUTCOME" = "success" ] && [ "$RUNNER_OUTCOME" = "success" ] && [ "$V04_GENERATE_OUTCOME" = "success" ] && [ "$V04_VERIFY_OUTCOME" = "success" ] && [ "$RUNNER_V2_OUTCOME" = "success" ] && [ "$DOCUMENT_ROOT_OUTCOME" = "success" ] && [ "$EVIDENCE_TRUST_V2_OUTCOME" = "success" ] && [ "$EVIDENCE_TRUST_V3_OUTCOME" = "success" ] && [ "$EVIDENCE_PROVENANCE_V4_OUTCOME" = "success" ] && [ "$DEPENDENCY_GRAPH_V5_OUTCOME" = "success" ] && [ "$TABLES_OUTCOME" = "success" ] && [ "$LATEX_OUTCOME" = "success" ]; then STATE=success; else STATE=failure; fi
           V1_STATUS="$RUNNER_OUTCOME"
           V2_STATUS="$RUNNER_V2_OUTCOME"
           case "$V1_STATUS" in success|failure|error) ;; *) V1_STATUS=failure ;; esac
           case "$V2_STATUS" in success|failure|error) ;; *) V2_STATUS=failure ;; esac
-          curl -fsSL -X POST -H "Accept: application/vnd.github+json" -H "Authorization: Bearer $GH_TOKEN" -H "X-GitHub-Api-Version: 2022-11-28" "https://api.github.com/repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" -d "{\"state\":\"$STATE\",\"context\":\"portfolio/benchmark-integrity-and-manuscript-build\",\"description\":\"Tests, benchmarks, retrieval/action spoof studies, signed catalog and correlated-failure studies, blinded annotation packet, provenance threats, tables and manuscript build\",\"target_url\":\"https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID\"}"
+          curl -fsSL -X POST -H "Accept: application/vnd.github+json" -H "Authorization: Bearer $GH_TOKEN" -H "X-GitHub-Api-Version: 2022-11-28" "https://api.github.com/repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" -d "{\"state\":\"$STATE\",\"context\":\"portfolio/benchmark-integrity-and-manuscript-build\",\"description\":\"Tests, v0.3/v0.4 benchmark integrity, reconstruction, sensitivity, evidence-trust v2/v3, historical tables and LaTeX compilation\",\"target_url\":\"https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID\"}"
           curl -fsSL -X POST -H "Accept: application/vnd.github+json" -H "Authorization: Bearer $GH_TOKEN" -H "X-GitHub-Api-Version: 2022-11-28" "https://api.github.com/repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" -d "{\"state\":\"$V1_STATUS\",\"context\":\"portfolio/reconstruction-v1-diagnostic\",\"description\":\"${RUNNER_ERROR:-runner-passed}\",\"target_url\":\"https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID\"}"
           curl -fsSL -X POST -H "Accept: application/vnd.github+json" -H "Authorization: Bearer $GH_TOKEN" -H "X-GitHub-Api-Version: 2022-11-28" "https://api.github.com/repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" -d "{\"state\":\"$V2_STATUS\",\"context\":\"portfolio/reconstruction-v2-sensitivity\",\"description\":\"${RUNNER_V2_ERROR:-v04-runner-passed}\",\"target_url\":\"https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID\"}"
       - name: Fail workflow when verification fails
-        if: steps.tests.outcome != 'success' || steps.generate.outcome != 'success' || steps.verify.outcome != 'success' || steps.runner.outcome != 'success' || steps.v04_generate.outcome != 'success' || steps.v04_verify.outcome != 'success' || steps.annotation_packet.outcome != 'success' || steps.runner_v2.outcome != 'success' || steps.document_root.outcome != 'success' || steps.signed_catalog.outcome != 'success' || steps.action_consequence.outcome != 'success' || steps.retrieval_sensitivity.outcome != 'success' || steps.correlated_sensitivity.outcome != 'success' || steps.tables.outcome != 'success' || steps.latex.outcome != 'success'
+        if: steps.tests.outcome != 'success' || steps.generate.outcome != 'success' || steps.verify.outcome != 'success' || steps.runner.outcome != 'success' || steps.v04_generate.outcome != 'success' || steps.v04_verify.outcome != 'success' || steps.runner_v2.outcome != 'success' || steps.document_root.outcome != 'success' || steps.exp3_prepare.outcome != 'success' || steps.exp3_blinding.outcome != 'success' || steps.evidence_trust_v2.outcome != 'success' || steps.evidence_trust_v3.outcome != 'success' || steps.evidence_provenance_v4.outcome != 'success' || steps.dependency_graph_v5.outcome != 'success' || steps.tables.outcome != 'success' || steps.latex.outcome != 'success'
         run: exit 1
