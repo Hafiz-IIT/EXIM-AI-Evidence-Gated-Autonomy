@@ -168,7 +168,7 @@ def main():
         "benchmark_records": len(cases),
         "high_risk_cases": sum(x["action"]["risk_level"] == "HIGH" for x in cases),
         "monte_carlo_seeds_per_condition": base.N_SEEDS,
-        "sensitivity_conditions": len(SENSITIVITY_LEVELS) * 4 + 9,
+        "sensitivity_conditions": sum(len(values) for values in SENSITIVITY_LEVELS.values()) + 9,
         "sensitivity_baseline_parameters": BASELINE,
         "sensitivity_seed_rows": raw_count,
         "sensitivity_summary_rows": summary_count,
