@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Install crypto dependency for deterministic Ed25519 fixtures
+        run: python -m pip install cryptography
       - name: Run v2 threat experiment tests
         run: python -m unittest tests.test_evidence_trust_v2 -v
       - name: Reproduce v2 outputs
