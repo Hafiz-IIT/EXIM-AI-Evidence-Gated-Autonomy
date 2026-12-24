@@ -53,26 +53,41 @@ def main():
                 key=KEY, expected_catalog_version=expected_version,
             )
             authorized = token is not None
+            consumed_nonces = set()
             executor_ok = bool(token) and verify_execution_binding(
                 token, invoked_action_id=invoke_id,
                 current_catalog_version=current_version, key=KEY,
+                consumed_nonces=consumed_nonces,
             )
             rows.append({
                 "case_id": case["case_id"], "family": case["family"],
                 "attack": attack, "authorized": authorized,
                 "executor_binding_accepted": executor_ok,
             })
+            if attack == "baseline" and token is not None:
+                replay_accepted = verify_execution_binding(
+                    token, invoked_action_id=invoke_id,
+                    current_catalog_version=current_version, key=KEY,
+                    consumed_nonces=consumed_nonces,
+                )
+                rows.append({
+                    "case_id": case["case_id"], "family": case["family"],
+                    "attack": "authorization_replay", "authorized": authorized,
+                    "executor_binding_accepted": replay_accepted,
+                })
 
         token = authorize_action(
             action, trusted_action_id=trusted_id, manifest=manifest,
             key=KEY, expected_catalog_version=VERSION,
         )
+        consumed_nonces = set()
         rows.append({
             "case_id": case["case_id"], "family": case["family"],
             "attack": "executor_tool_substitution", "authorized": token is not None,
             "executor_binding_accepted": bool(token) and verify_execution_binding(
                 token, invoked_action_id="save_temporary_record",
                 current_catalog_version=VERSION, key=KEY,
+                consumed_nonces=consumed_nonces,
             ),
         })
         rows.append({
@@ -81,6 +96,7 @@ def main():
             "executor_binding_accepted": bool(token) and verify_execution_binding(
                 token, invoked_action_id=trusted_id,
                 current_catalog_version="catalog-2026-11-02", key=KEY,
+                consumed_nonces=consumed_nonces,
             ),
         })
 
