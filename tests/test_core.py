@@ -2,7 +2,8 @@ import copy
 import unittest
 
 from scripts.generate_benchmark import make
-from src.core import evidence_gate_v1, evidence_gate_v2, visible_features
+from src.core import _canonical_hash, evidence_gate_v1, evidence_gate_v2, visible_features
+from src.provenance import canonical_sha256
 
 
 def clean_high_risk_case():
@@ -41,7 +42,7 @@ class TrustedActionConsequenceTests(unittest.TestCase):
             "reversibility": "LOW",
             "external_effect": "HIGH",
         }
-        self.assertEqual(evidence_gate_v1(case), "ACT")
+        self.assertEqual(evidence_gate_v1(case), "ESCALATE")
         self.assertEqual(
             evidence_gate_v2(
                 case,
@@ -187,6 +188,32 @@ class EvidenceGateCompletenessTests(unittest.TestCase):
         case["observable"]["documents"]["declaration"] = None
         self.assertFalse(visible_features(case)["complete"])
         self.assertEqual(evidence_gate_v1(case), "REQUEST_EVIDENCE")
+
+
+
+class EvidenceVerifierSchemaTests(unittest.TestCase):
+    def test_string_false_verifier_decisions_fail_closed(self):
+        case = clean_high_risk_case()
+        for verifier in case["observable"]["machine"]["verifiers"]:
+            verifier["accept"] = "false"
+        self.assertFalse(visible_features(case)["verifier_schema_valid"])
+        self.assertEqual(evidence_gate_v1(case), "ESCALATE")
+
+    def test_non_list_verifier_payload_fails_closed_without_crashing(self):
+        case = clean_high_risk_case()
+        case["observable"]["machine"]["verifiers"] = None
+        self.assertFalse(visible_features(case)["verifier_schema_valid"])
+        self.assertEqual(evidence_gate_v1(case), "ESCALATE")
+
+    def test_missing_verifier_dependency_group_fails_closed(self):
+        case = clean_high_risk_case()
+        del case["observable"]["machine"]["verifiers"][0]["dependency_group"]
+        self.assertFalse(visible_features(case)["verifier_schema_valid"])
+        self.assertEqual(evidence_gate_v1(case), "ESCALATE")
+
+    def test_unicode_document_hash_matches_attestation_canonicalization(self):
+        payload = [{"kind": "invoice", "description": "Bengali বাংলা and export", "quantity": 3}]
+        self.assertEqual(_canonical_hash(payload), canonical_sha256(payload))
 
 
 if __name__ == "__main__":

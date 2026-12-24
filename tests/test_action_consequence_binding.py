@@ -29,7 +29,7 @@ class ActionConsequenceBindingTests(unittest.TestCase):
             "integrity_status": "corrupted",
             "document_set_sha256": "bad",
         }
-        self.assertEqual(MODULE.decide("v1", case, "advance_operational_workflow"), "ACT")
+        self.assertEqual(MODULE.decide("v1", case, "advance_operational_workflow"), "ESCALATE")
         self.assertEqual(MODULE.decide("v2", case, "advance_operational_workflow"), "ESCALATE")
 
     def test_action_identity_substitution_is_rejected_by_v2(self):
