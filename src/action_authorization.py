@@ -44,15 +44,7 @@ def verify_catalog(manifest: object, key: bytes, expected_version: str) -> bool:
         expected = _mac(payload, key)
     except (TypeError, ValueError):
         return False
-    if not hmac.compare_digest(signature, expected):
-        return False
-    # Replay protection is only active when the caller supplies durable,
-    # atomically updated nonce state. In-memory sets are test-only.
-    if consumed_nonces is not None:
-        if nonce in consumed_nonces:
-            return False
-        consumed_nonces.add(nonce)
-    return True
+    return hmac.compare_digest(signature, expected)
 
 
 def authorize_action(
@@ -79,6 +71,8 @@ def authorize_action(
         return None
     if any(proposed_action.get(field) != action[field] for field in fields):
         return None
+    if nonce is not None and (not isinstance(nonce, str) or not nonce):
+        return None
     authorization = {
         "nonce": nonce or secrets.token_urlsafe(32),
         "action_id": trusted_action_id,
@@ -96,6 +90,12 @@ def verify_execution_binding(
     key: bytes,
     consumed_nonces: set[str] | None = None,
 ) -> bool:
+    """Verify a one-use authorization token against the actual invoked action.
+
+    Replay protection is active only when the caller supplies a durable nonce
+    store and performs check-and-consume atomically. A process-local set is
+    suitable for tests, not for a multi-worker production executor.
+    """
     if not isinstance(authorization, Mapping):
         return False
     payload = authorization.get("payload")
@@ -113,4 +113,10 @@ def verify_execution_binding(
         expected = _mac(payload, key)
     except (TypeError, ValueError):
         return False
-    return hmac.compare_digest(signature, expected)
+    if not hmac.compare_digest(signature, expected):
+        return False
+    if consumed_nonces is not None:
+        if nonce in consumed_nonces:
+            return False
+        consumed_nonces.add(nonce)
+    return True
