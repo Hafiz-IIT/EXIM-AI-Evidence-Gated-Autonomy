@@ -8,6 +8,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json
+import secrets
 from collections.abc import Mapping
 
 
@@ -43,7 +44,15 @@ def verify_catalog(manifest: object, key: bytes, expected_version: str) -> bool:
         expected = _mac(payload, key)
     except (TypeError, ValueError):
         return False
-    return hmac.compare_digest(signature, expected)
+    if not hmac.compare_digest(signature, expected):
+        return False
+    # Replay protection is only active when the caller supplies durable,
+    # atomically updated nonce state. In-memory sets are test-only.
+    if consumed_nonces is not None:
+        if nonce in consumed_nonces:
+            return False
+        consumed_nonces.add(nonce)
+    return True
 
 
 def authorize_action(
@@ -53,6 +62,7 @@ def authorize_action(
     manifest: object,
     key: bytes,
     expected_catalog_version: str,
+    nonce: str | None = None,
 ) -> dict | None:
     if not verify_catalog(manifest, key, expected_catalog_version):
         return None
@@ -70,6 +80,7 @@ def authorize_action(
     if any(proposed_action.get(field) != action[field] for field in fields):
         return None
     authorization = {
+        "nonce": nonce or secrets.token_urlsafe(32),
         "action_id": trusted_action_id,
         "catalog_version": expected_catalog_version,
         "consequences": {field: action[field] for field in fields},
@@ -83,12 +94,16 @@ def verify_execution_binding(
     invoked_action_id: str,
     current_catalog_version: str,
     key: bytes,
+    consumed_nonces: set[str] | None = None,
 ) -> bool:
     if not isinstance(authorization, Mapping):
         return False
     payload = authorization.get("payload")
     signature = authorization.get("signature")
     if not isinstance(payload, Mapping) or not isinstance(signature, str):
+        return False
+    nonce = payload.get("nonce")
+    if not isinstance(nonce, str) or not nonce:
         return False
     if payload.get("action_id") != invoked_action_id:
         return False
