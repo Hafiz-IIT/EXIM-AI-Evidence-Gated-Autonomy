@@ -1,0 +1,33 @@
+name: Evidence Trust v2 reproducibility
+
+on:
+  push:
+    branches:
+      - research/integrated-reproducible-research-suite
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  v2-experiment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run v2 threat experiment tests
+        run: python -m unittest tests.test_evidence_trust_v2 -v
+      - name: Reproduce v2 outputs
+        run: python scripts/run_evidence_trust_v2.py
+      - name: Upload reproducibility artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ega-evidence-trust-v2
+          path: results/evidence_trust_v2/
+          if-no-files-found: error
+          retention-days: 90
