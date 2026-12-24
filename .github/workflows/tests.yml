@@ -1,33 +1,33 @@
-name: Research tests
+name: Unit and Synthetic Evaluation
 
 on:
   push:
-    branches: [main, "hardening/**"]
+    branches: ["main", "research/**"]
   pull_request:
-    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  unit-and-benchmark-integrity:
+  tests-and-synthetic-evaluation:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: pip
-          cache-dependency-path: requirements.txt
-      - name: Install research dependencies
-        run: python -m pip install -r requirements.txt
-      - name: Run unit and regression tests
+      - name: Install deterministic test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+      - name: Run unit and Tier 2 fixture tests
         run: python -m unittest discover -s tests -v
-      - name: Generate and verify benchmark v0.3
-        run: |
-          python scripts/generate_benchmark.py
-          python scripts/verify_benchmark.py
-      - name: Generate and verify benchmark v0.4
-        run: |
-          python scripts/generate_benchmark_v04.py
-          python scripts/verify_benchmark_v04.py
+      - name: Generate benchmark v0.4 fixtures
+        run: python scripts/generate_benchmark_v04.py
+      - name: Verify benchmark v0.4 integrity
+        run: python scripts/verify_benchmark_v04.py
+      - name: Generate parent benchmark v0.3 fixtures
+        run: python scripts/generate_benchmark.py
+      - name: Verify parent benchmark v0.3 integrity
+        run: python scripts/verify_benchmark.py
