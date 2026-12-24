@@ -90,8 +90,10 @@ jobs:
           path: results/exp3_real_models/public/
           if-no-files-found: error
           retention-days: 90
-      - name: Run v0.4 reconstruction and sensitivity analysis
+      - name: Run v0.4 reconstruction smoke and sensitivity analysis
         id: runner_v2
+        env:
+          EGA_SMOKE: "1"
         run: |
           set +e
           python scripts/run_reconstruction_v2.py > /tmp/ega-v2-runner.log 2>&1
