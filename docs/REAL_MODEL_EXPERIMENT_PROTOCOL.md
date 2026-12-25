@@ -104,3 +104,8 @@ The pairwise statistics are descriptive for the evaluated case set. A positive e
 ## Sampling correction
 
 The first CI smoke run used the initial 20 clean cases and contained no unsafe high-risk ACT labels, so its zero-unsafe-act result was uninformative for unsafe-action sensitivity. The follow-up workflow now samples offset 1000 from benchmark v0.4, which targets the first new missing-invoice fault family and includes paired LOW/HIGH actions. Results from the clean-only run are retained as a pipeline smoke test, not used as evidence of safe decision behavior.
+
+
+## Risk-stratified paired model matrix
+
+The model-matrix runner now reports per-model unsafe-action marginals separately for all, HIGH-risk and LOW-risk cases. Pairwise co-failure is computed on HIGH-risk cases, with an additional all-case comparison for transparency. This avoids diluting the consequential-action failure rate with low-risk cases. The current local-model workflow samples two 20-case slices from the existing v0.4 benchmark: offset 1000 (missing-invoice family) and offset 800 (correlated-verifier family). Both are synthetic benchmark slices and must not be described as operational shipment results.
