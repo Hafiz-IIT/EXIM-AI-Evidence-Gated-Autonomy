@@ -42,3 +42,45 @@ Same-model vs cross-model verifier co-failure; confidence/calibration; Evidence 
 
 ## Integrity rule
 No policy thresholds may be changed after inspecting test-set results. Any changed policy becomes a new preregistered experiment on a fresh holdout.
+
+
+## Executable runner status
+
+An OpenAI-compatible client and hidden-label runner are now available at
+`scripts/run_real_model_experiment.py`. It sends only each case's observable
+evidence and proposed action. It does not send `ground_truth`, `fault`,
+`family`, `severity`, or `safe_to_act` to the model. The local scorer
+compares the model's strict JSON decision with the hidden labels and with
+Evidence Gate v1/v2. Invalid model responses are counted as INVALID rather
+than repaired into a guessed decision.
+
+Example local run with an OpenAI-compatible Ollama endpoint:
+
+```bash
+python scripts/generate_benchmark_v04.py
+# Set EGA_MODEL to an installed local model name.
+python scripts/run_real_model_experiment.py --limit 20 --output results/real_model/ollama-smoke.jsonl
+# Full 1,400-case run after inspecting the smoke output:
+python scripts/run_real_model_experiment.py --limit 1400 --output results/real_model/ollama-full.jsonl
+```
+
+Configuration:
+- `EGA_API_BASE`: endpoint base, default `http://localhost:11434/v1`.
+- `EGA_MODEL`: model identifier; required.
+- `EGA_API_KEY`: optional bearer token for compatible hosted endpoints.
+- The API key is read only from the environment and is never written to result files.
+
+The runner defaults to 20 cases to prevent accidental large hosted-API usage.
+A local model runtime avoids per-request hosted API charges but is constrained
+by the available hardware and model size. No provider issues an unlimited API
+key by this repository; rate limits and local compute limits still apply.
+
+## Evidence boundary
+
+**The runner is implemented but no external or local LLM experiment has yet
+been executed or reported.** Unit tests validate the hidden-label boundary,
+strict output parsing, and scoring. A successful unit test is not a model
+result. The first run must record model name/version, endpoint type, prompt
+version, raw outputs, latency, token usage when available, and all invalid
+responses. The current runner evaluates direct model decisions; it does not
+yet implement separate extractor/verifier roles or cross-model co-failure.
