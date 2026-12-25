@@ -17,7 +17,7 @@ permissions:
 jobs:
   ollama-model-smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       EGA_API_BASE: http://127.0.0.1:11434/v1
       OLLAMA_NUM_PARALLEL: "1"
