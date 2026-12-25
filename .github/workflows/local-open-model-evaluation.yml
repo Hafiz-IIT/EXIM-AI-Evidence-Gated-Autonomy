@@ -55,13 +55,14 @@ jobs:
           EGA_MODEL: qwen2.5:0.5b
         run: |
           mkdir -p results/real_model
-          python scripts/run_real_model_experiment.py --limit 20 --output results/real_model/qwen2.5-0.5b-smoke.jsonl
+          python scripts/run_real_model_experiment.py --offset 1000 --limit 20 --output results/real_model/qwen2.5-0.5b-missing-invoice-smoke.jsonl
       - name: Run paired multi-model co-failure evaluation
         run: |
           python scripts/run_model_matrix.py \
             --models qwen2.5:0.5b llama3.2:1b \
+            --offset 1000 \
             --limit 20 \
-            --output results/real_model/model-matrix-smoke.jsonl
+            --output results/real_model/model-matrix-missing-invoice-smoke.jsonl
       - name: Record runtime and model metadata
         run: |
           ollama list > results/real_model/ollama-models.txt
