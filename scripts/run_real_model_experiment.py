@@ -44,7 +44,7 @@ def parse_decision(content: str) -> dict[str, str]:
         raise ValueError("model response must be a JSON object")
     decision = payload.get("decision")
     rationale = payload.get("rationale", "")
-    if decision not in DECISIONS:
+    if not isinstance(decision, str) or decision not in DECISIONS:
         raise ValueError("model returned an unknown decision")
     if not isinstance(rationale, str):
         raise ValueError("rationale must be a string")
