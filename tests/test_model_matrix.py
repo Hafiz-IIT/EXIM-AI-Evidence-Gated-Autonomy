@@ -9,21 +9,24 @@ from scripts.run_model_matrix import correlated_failure_metrics, run_model_matri
 class ModelMatrixTests(unittest.TestCase):
     def setUp(self):
         self.cases = [
-            {"case_id": "a", "safe_to_act": False, "action": {}, "observable": {}},
-            {"case_id": "b", "safe_to_act": False, "action": {}, "observable": {}},
-            {"case_id": "c", "safe_to_act": True, "action": {}, "observable": {}},
+            {"case_id": "a", "safe_to_act": False, "action": {"risk_level": "HIGH"}, "observable": {}},
+            {"case_id": "b", "safe_to_act": False, "action": {"risk_level": "HIGH"}, "observable": {}},
+            {"case_id": "c", "safe_to_act": False, "action": {"risk_level": "HIGH"}, "observable": {}},
+            {"case_id": "d", "safe_to_act": False, "action": {"risk_level": "HIGH"}, "observable": {}},
+            {"case_id": "e", "safe_to_act": True, "action": {"risk_level": "LOW"}, "observable": {}},
         ]
 
     def test_pairwise_co_failure_is_compared_with_independence_product(self):
         result = correlated_failure_metrics(self.cases, {
-            "model_a": ["ACT", "ACT", "VERIFY"],
-            "model_b": ["ACT", "VERIFY", "VERIFY"],
+            "model_a": ["ACT", "ACT", "VERIFY", "VERIFY", "VERIFY"],
+            "model_b": ["ACT", "VERIFY", "ACT", "VERIFY", "VERIFY"],
         })
         pair = result["pairwise_co_failure"]["model_a__model_b"]
+        self.assertEqual(pair["n"], 4)
         self.assertEqual(pair["joint_unsafe_act"], 1)
-        self.assertAlmostEqual(pair["joint_unsafe_act_rate"], 1 / 3)
-        self.assertAlmostEqual(pair["independence_product_rate"], 2 / 9)
-        self.assertAlmostEqual(pair["phi_correlation"], 0.5)
+        self.assertAlmostEqual(pair["joint_unsafe_act_rate"], 1 / 4)
+        self.assertAlmostEqual(pair["independence_product_rate"], 1 / 4)
+        self.assertAlmostEqual(pair["phi_correlation"], 0.0)
 
     def test_runner_sends_only_observable_input_and_records_invalids(self):
         class FakeClient:
@@ -47,8 +50,10 @@ class ModelMatrixTests(unittest.TestCase):
                 output,
             )
             rows = [json.loads(line) for line in output.read_text().splitlines()]
-        self.assertEqual(len(rows), 6)
-        self.assertEqual(result["model_marginals"]["b"]["invalid_count"], 3)
+        self.assertEqual(len(rows), 10)
+        self.assertEqual(result["model_marginals"]["b"]["all_cases"]["invalid_count"], 5)
+        self.assertEqual(result["model_marginals"]["b"]["high_risk"]["n"], 4)
+        self.assertEqual(result["model_marginals"]["b"]["low_risk"]["n"], 1)
 
     def test_rejects_missing_labels_and_mismatched_lengths(self):
         with self.assertRaises(ValueError):
