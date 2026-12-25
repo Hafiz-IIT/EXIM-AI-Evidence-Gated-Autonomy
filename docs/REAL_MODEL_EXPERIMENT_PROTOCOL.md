@@ -84,3 +84,18 @@ result. The first run must record model name/version, endpoint type, prompt
 version, raw outputs, latency, token usage when available, and all invalid
 responses. The current runner evaluates direct model decisions; it does not
 yet implement separate extractor/verifier roles or cross-model co-failure.
+
+
+## Paired multi-model co-failure runner
+
+`scripts/run_model_matrix.py` evaluates two or more OpenAI-compatible model IDs on the same hidden-label synthetic cases. Every model receives only the proposed action and observable evidence; `safe_to_act`, `ground_truth`, fault family, and severity remain local. The runner records raw outputs and per-model invalid-response counts, then computes pairwise unsafe-ACT overlap, the product of marginal unsafe-ACT rates under an independence reference, excess joint failure, observed-to-reference ratio, and phi correlation.
+
+Example with two local models served by one Ollama-compatible endpoint:
+
+```bash
+python scripts/generate_benchmark_v04.py
+python scripts/run_model_matrix.py --models MODEL_A MODEL_B --limit 20
+python scripts/run_model_matrix.py --models MODEL_A MODEL_B --limit 1400 --output results/model_matrix/full.jsonl
+```
+
+The pairwise statistics are descriptive for the evaluated case set. A positive excess joint rate is not causal proof of shared failure mechanisms; the independence-product reference does not establish that models are independent. Model versions, prompts, endpoint, hardware, and complete raw outputs must be frozen and preserved before interpreting results. No model-matrix experiment has yet been executed.
