@@ -1,0 +1,76 @@
+name: Local Open-Model Evaluation
+
+on:
+  push:
+    paths:
+      - "scripts/run_real_model_experiment.py"
+      - "scripts/run_model_matrix.py"
+      - "scripts/generate_benchmark_v04.py"
+      - "tests/test_real_model_experiment.py"
+      - "tests/test_model_matrix.py"
+      - ".github/workflows/local-open-model-evaluation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ollama-model-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      EGA_API_BASE: http://127.0.0.1:11434/v1
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_KEEP_ALIVE: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Ollama runtime
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          nohup ollama serve > /tmp/ollama.log 2>&1 &
+          for attempt in $(seq 1 45); do
+            if curl -fsS http://127.0.0.1:11434/api/tags >/dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          cat /tmp/ollama.log
+          exit 1
+      - name: Pull two small open-weight models
+        run: |
+          ollama pull qwen2.5:0.5b
+          ollama pull llama3.2:1b
+      - name: Verify synthetic benchmark dataset
+        run: |
+          if [ ! -s data/benchmark_v0.4/cases.jsonl ]; then
+            python scripts/generate_benchmark_v04.py
+          fi
+          test -s data/benchmark_v0.4/cases.jsonl
+      - name: Run single-model hidden-label smoke evaluation
+        env:
+          EGA_MODEL: qwen2.5:0.5b
+        run: |
+          mkdir -p results/real_model
+          python scripts/run_real_model_experiment.py --limit 20 --output results/real_model/qwen2.5-0.5b-smoke.jsonl
+      - name: Run paired multi-model co-failure evaluation
+        run: |
+          python scripts/run_model_matrix.py \
+            --models qwen2.5:0.5b llama3.2:1b \
+            --limit 20 \
+            --output results/real_model/model-matrix-smoke.jsonl
+      - name: Record runtime and model metadata
+        run: |
+          ollama list > results/real_model/ollama-models.txt
+          python --version > results/real_model/python-version.txt
+          curl -fsS http://127.0.0.1:11434/api/version > results/real_model/ollama-version.json
+      - name: Upload raw model outputs and summaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: exim-ega-local-open-model-smoke
+          path: results/real_model/
+          if-no-files-found: error
+          retention-days: 90
