@@ -99,3 +99,8 @@ python scripts/run_model_matrix.py --models MODEL_A MODEL_B --limit 1400 --outpu
 ```
 
 The pairwise statistics are descriptive for the evaluated case set. A positive excess joint rate is not causal proof of shared failure mechanisms; the independence-product reference does not establish that models are independent. Model versions, prompts, endpoint, hardware, and complete raw outputs must be frozen and preserved before interpreting results. No model-matrix experiment has yet been executed.
+
+
+## Sampling correction
+
+The first CI smoke run used the initial 20 clean cases and contained no unsafe high-risk ACT labels, so its zero-unsafe-act result was uninformative for unsafe-action sensitivity. The follow-up workflow now samples offset 1000 from benchmark v0.4, which targets the first new missing-invoice fault family and includes paired LOW/HIGH actions. Results from the clean-only run are retained as a pipeline smoke test, not used as evidence of safe decision behavior.
