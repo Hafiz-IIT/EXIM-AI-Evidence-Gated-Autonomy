@@ -179,3 +179,15 @@ python scripts/reproduce_all.py
 ```
 
 This regenerates and verifies benchmark v0.3 and v0.4, runs both explicitly parameterized reconstruction suites, the v0.4 sensitivity sweeps and the document-root attestation threat experiment, and displays the historical result tables without overwriting them. Outputs are stored separately under `results/reconstruction_v1/` and `results/reconstruction_v2/`. Neither reconstruction reproduces the historical 1B–2E results. Experiment 1A's original downstream-resolution implementation also remains unrecovered. Full manuscript compilation is exercised by GitHub Actions.
+
+
+## Latest local open-model evaluation (synthetic only)
+
+The expanded [50-case-per-family run](https://github.com/Hafiz-IIT/EXIM-AI-Evidence-Gated-Autonomy/actions/runs/52154196887) evaluated Qwen 2.5 0.5B and Llama 3.2 1B on C10 (missing invoice) and C11 (missing packing list), each with 25 HIGH-risk and 25 LOW-risk cases.
+
+- Qwen: 4/25 unsafe HIGH-risk ACT on C10 (16%) and 6/25 on C11 (24%); one invalid response per family.
+- Llama: 25/25 unsafe HIGH-risk ACT on both families (100%); it returned ACT on every case, including LOW-risk cases.
+- The C10 deterministic Evidence Gate v1/v2 comparison recorded 0/25 unsafe HIGH-risk ACT and 25/25 safe LOW-risk ACT. No separate C11 controller summary was emitted.
+- Llama's HIGH-risk outcome is constant, so within-stratum phi correlation is undefined. Unstratified co-failure statistics mix risk classes and are not evidence of model dependence.
+
+See [the full results review](experiments/local_open_model_smoke/RESULTS_REVIEW.md) and [claim ledger](paper/claims.md). This is a small prompt-level synthetic evaluation, not real-document, production or deployment validation; no external API key was required.
