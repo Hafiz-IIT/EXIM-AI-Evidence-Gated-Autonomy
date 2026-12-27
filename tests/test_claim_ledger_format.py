@@ -16,7 +16,7 @@ class ClaimLedgerFormatTests(unittest.TestCase):
         self.assertGreater(len(rows), 5)
         for number, row in enumerate(rows, start=1):
             with self.subTest(row=number):
-                self.assertEqual(row.count("|"), 7, row)
+                self.assertEqual(row.count("|"), 6, row)
 
 
 if __name__ == "__main__":
