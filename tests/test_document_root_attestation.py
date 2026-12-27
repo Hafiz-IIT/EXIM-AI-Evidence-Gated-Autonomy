@@ -197,6 +197,15 @@ class DocumentRootAttestationTests(unittest.TestCase):
         )
 
 
+    def test_non_finite_json_numbers_are_rejected_by_canonicalization(self):
+        from src.provenance import canonical_bytes, canonical_sha256
+        for value in (float("nan"), float("inf"), float("-inf")):
+            with self.subTest(value=value):
+                with self.assertRaises(ValueError):
+                    canonical_bytes({"measurement": value})
+                with self.assertRaises(ValueError):
+                    canonical_sha256({"measurement": value})
+
     def test_boolean_timestamps_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "integer later than issued_at"):
             create_document_root_attestation(
