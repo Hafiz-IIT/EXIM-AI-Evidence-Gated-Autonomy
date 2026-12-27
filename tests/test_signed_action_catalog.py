@@ -113,6 +113,18 @@ class SignedActionCatalogTests(unittest.TestCase):
             current_catalog_version=VERSION, key=KEY, consumed_nonces=consumed,
         ))
 
+    def test_non_finite_values_cannot_enter_signed_catalog(self):
+        invalid_actions = {
+            "unsafe": {
+                "risk_level": "HIGH",
+                "reversibility": "LOW",
+                "external_effect": "HIGH",
+                "threshold": float("nan"),
+            }
+        }
+        with self.assertRaises(ValueError):
+            sign_catalog(VERSION, invalid_actions, KEY)
+
     def test_missing_or_empty_authorization_nonce_is_rejected(self):
         token = authorize_action(
             HIGH_ACTION, trusted_action_id=HIGH_ACTION["name"], manifest=self.manifest,
