@@ -145,3 +145,6 @@ The follow-up three-page FIEO Certificate of Origin for RWD-EXIM-031 matches the
 
 | RWD-EXIM-047 | MARGS EXIM / AYAZ wheat bran / Jun 2024 | Bank-issued LC 094024010238 and PI /2 specify 150,000 kg/USD 50,250 at USD 0.330/kg goods plus USD 0.005/kg freight. Invoice 028 records 147,002 kg/USD 49,245.67, leaving 2,998 kg/USD 1,004.33; arithmetic reconciles. | Positive near-full single shipment case. |
 | RWD-EXIM-048 | MARGS EXIM / AYAZ wheat bran / Jun 2024 | Bank-issued LC 094024010236 and PI /1 specify 150,000 kg/USD 50,250. Invoices 027 (72,002 kg/USD 24,120.67) and 031 (75,000 kg/USD 25,125) total 147,002 kg/USD 49,245.67, leaving 2,998 kg/USD 1,004.33. | Positive near-full partial shipment case. |
+
+
+| RWD-EXIM-049 | MARGS EXIM / AYAZ wheat bran / Aug 2024 | Bank-issued LC 093124010272 and PI /4 specify 300,000 kg/USD 90,000 at USD 0.295/kg goods plus USD 0.005/kg freight. Invoices 050 (92,056 kg/USD 27,616.80), 051 (94,042 kg/USD 28,212.60), 052 (68,124 kg/USD 20,437.20) and 059 (45,750 kg/USD 13,725) total 299,972 kg/USD 89,991.60, leaving 28 kg/USD 8.40. Email 051/052 combines two invoices in one eight-attachment packet. | Positive near-exact LC utilization plus attachment-to-invoice mapping test. |
