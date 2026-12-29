@@ -124,3 +124,6 @@ The September–October 2025 invoices show a printed authorization issue-date co
 
 
 | RWD-EXIM-041 | MARGS EXIM / AYAZ wheat bran / Jun–Jul 2024 | Two distinct invoice records under bank-ACKed LC 094024010250 total 146,076 kg/USD 48,935.46 against 150,000 kg/USD 50,250 and PI /4, leaving 3,924 kg/USD 1,314.54. Both values reconcile at USD 0.330/kg goods plus USD 0.005/kg freight. Invoice 047 has an original and later fresh email packet; the fresh packet supersedes the original. | Positive near-full utilization case with explicit version supersession. |
+
+
+| RWD-EXIM-042 | The OM Global / MUDDASSIR chick pea bran / Nov 2026 | Bank-ACKed MT700, PI, invoice and packing list reconcile exactly to 60,000 kg/USD 26,100 at USD 0.430/kg goods plus USD 0.005/kg freight; 2,400 bags × 25 kg = 60,000 kg and gross is 60,240 kg. The truck receipt attached to the customs email is a non-negotiable copy although the LC requires an original drawn/endorsed to the issuing bank. The email attachment list has only invoice, packing list, truck receipt, LC and PI, while the LC lists additional CoO, insurance, phytosanitary, radiation, health, fumigation and notification/courier evidence. | Positive arithmetic control with a bounded documentary completeness gap; verify the final bank presentation set, not just this customs email. |
