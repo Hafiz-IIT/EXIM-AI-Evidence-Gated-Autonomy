@@ -93,6 +93,10 @@ The v2 function still performs only a metadata-binding check. It does not authen
 
 The project is grounded in long-running exposure to export-import and logistics workflows, including document-heavy operational processes. That domain motivated the original problem decomposition; the resulting evidence-gating framework is intentionally broader than customs or trade.
 
+## Real-world evidence intake
+
+A controlled, redacted real-document intake has begun. See [docs/REAL_WORLD_EVIDENCE_INTAKE.md](docs/REAL_WORLD_EVIDENCE_INTAKE.md) for the three inspected packet summaries, confirmed discrepancy patterns, unresolved checks and next offline validation steps. Original commercial PDFs remain private; no case is labelled gold.
+
 ## Research boundary
 
 This repository does **not** claim:
