@@ -26,7 +26,7 @@ These are not simply OCR extraction examples. They expose distinct evidence-gove
 - No packet has a gold label.
 - No source PDF is included in public GitHub.
 - The transformed fixtures are regression inputs, not representative samples or a benchmark result.
-- Printed stamps, QR-like marks and “signature” panels are not treated as cryptographic verification. The 2026 authorization PDF displayed “Signature Not Verified” and had no embedded PDF signature according to local PDF signature inspection; official DGFT verification is still required.
+- Printed stamps, QR-like marks and “signature” panels are not treated as cryptographic verification. The 2026 authorization PDF displayed “Signature Not Verified” and had no embedded PDF signature according to local PDF signature inspection. Its QR code decodes to the official DGFT UDIN download endpoint, but the electronic original has not yet been retrieved and compared. DGFT Trade Notice 09/2024-25 provides a no-login Verify UDIN route; see the [official notice](https://apeda.gov.in/sites/default/files/dgft_trade_notice/Trade_Notice_09_2024_25.pdf).
 - “Not observed” is not “absent”; “not verified” is not “invalid”; and a detected discrepancy is not a legal determination.
 
 ## Next local-only work before external model keys
