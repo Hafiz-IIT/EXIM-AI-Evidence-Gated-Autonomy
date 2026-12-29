@@ -138,3 +138,6 @@ The follow-up three-page FIEO Certificate of Origin for RWD-EXIM-031 matches the
 
 
 | RWD-EXIM-045 | MARGS EXIM / AYAZ wheat bran / Jul–Aug 2024 | Bank-issued LC 094024010256 and PI /8 specify 150,000 kg/USD 50,250 at USD 0.330/kg goods plus USD 0.005/kg freight. Invoice 045 (60,014 kg/USD 20,104.69), 046 (45,150 kg/USD 15,125.25) and 049 (42,650 kg/USD 14,287.75) total 147,814 kg/USD 49,517.69, leaving 2,186 kg/USD 732.31. Invoice 045's email subject says 045 but body references MEC/044/2024-25. | Near-full LC utilization with high-priority invoice identifier mismatch. |
+
+
+| RWD-EXIM-046 | MARGS EXIM / AYAZ wheat bran / Jun 2024 | Bank-issued LC 0000022624010965 and PI /3 specify 150,000 kg/USD 55,500 at USD 0.365/kg goods plus USD 0.005/kg freight. Invoice 029 (105,931 kg/USD 39,194.47) and 030 (46,000 kg/USD 17,020) total 151,931 kg/USD 56,214.47, conditionally exceeding original LC/PI by 1,931 kg/USD 714.47 if both drawings use the unchanged credit. Both individual values match rate. | High-priority cumulative credit utilization anomaly; amendments/replacement LC and bank drawing ledger are required before calling it an overdraw. |
