@@ -25,3 +25,10 @@ See [RESULTS_REVIEW.md](experiments/local_open_model_smoke/RESULTS_REVIEW.md). T
 - real OCR/retrieval/tool-execution integration
 - independent validation of the serial verifier and human-review assumptions
 - no production customs automation or deployment claim
+
+## Real-world document evidence intake
+
+- 27 cross-referenced real-source case records are now registered across the flagship intake and companion document-truth benchmark: RWD-EXIM-001 is maintained here; RWD-EXIM-002–027 are represented by 26 redacted/transformed fixtures in the companion repository.
+- Source packets are documented with unresolved evidence requests; none is independently adjudicated or gold-labelled. The mailbox review is ongoing, not exhaustive.
+- Recent additions include a September 2025 duplicate invoice/receipt identifier case, an October 2025 fresh-invoice one-cent correction and original-receipt presentation case, and an October 2024 cross-LC proforma goods-rate conflict with an email attachment-manifest mismatch.
+- Raw commercial PDFs and unredacted OCR remain private. Absence from an email packet is not treated as global absence; no fraud, customs-compliance or regulatory conclusion is inferred.
