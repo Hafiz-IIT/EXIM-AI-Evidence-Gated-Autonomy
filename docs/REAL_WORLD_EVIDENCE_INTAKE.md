@@ -46,3 +46,5 @@ These are not simply OCR extraction examples. They expose distinct evidence-gove
 4. Add deterministic tests for each confirmed discrepancy and run the full repository suite.
 
 No external LLM/API key is needed for these steps. External model tests remain deferred until local extraction, deterministic validation and source adjudication are ready.
+
+| RWD-EXIM-011 | GAA Trading / AYAZ wheat bran / Nov 2022 | Invoice 063, packing list, truck receipt copy, FIEO non-preferential CoO, phytosanitary/health/radiation certificates, four-page SWIFT MT700 and proforma invoice. Core quantity/weight/value reconciliation passes. Radiation wording (“not above 50”) does not demonstrate LC’s strict “less than 50”; three certificates share one issuer whose competence is unverified; original truck receipt is absent; export-authorisation ledger differs by 4 kg. | Provisional; linked to the wider 063–067 AYAZ shipment sequence (RWD-EXIM-005). Obtain actual Cs-137 result, verify issuer, original truck receipt, authorization ledger and LC beneficiary certificates/advice. |
