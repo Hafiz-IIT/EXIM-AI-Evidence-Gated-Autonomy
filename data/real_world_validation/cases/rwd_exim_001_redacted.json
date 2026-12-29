@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0",
+  "case_id": "RWD-EXIM-001",
+  "dataset_split": "real_source_derived_redacted",
+  "source_class": "real_operational_export_document_packet",
+  "source_period": "2026-11",
+  "source_documents": [
+    {
+      "kind": "commercial_invoice",
+      "pages": 1,
+      "review_method": "rendered_page_visual_inspection_plus_ocr"
+    },
+    {
+      "kind": "packing_list",
+      "pages": 1,
+      "review_method": "rendered_page_visual_inspection_plus_ocr"
+    },
+    {
+      "kind": "truck_receipt",
+      "pages": 1,
+      "review_method": "rendered_page_visual_inspection"
+    },
+    {
+      "kind": "documentary_credit",
+      "pages": 3,
+      "review_method": "native_text_extraction_and_clause_review"
+    },
+    {
+      "kind": "proforma_invoice",
+      "pages": 1,
+      "review_method": "rendered_page_visual_inspection_plus_ocr"
+    }
+  ],
+  "redaction": {
+    "party_names_addresses_tax_ids_bank_ids_account_numbers_contact_details_and_document_identifiers_removed": true,
+    "transaction_values_and_dates_transformed": true,
+    "source_pdfs_in_public_repository": false,
+    "exact_source_values_available_in_private_evidence_store": false
+  },
+  "shipment": {
+    "commodity_family": "plant-derived animal-feed bran",
+    "goods_description": "chick-pea bran, animal-feed grade",
+    "hs_code": "2302.50.00",
+    "quantity_kg": 60000,
+    "package_count": 2400,
+    "package_weight_kg": 25,
+    "net_weight_kg": 60000,
+    "gross_weight_kg": 60240,
+    "bag_tare_kg_each": 0.1,
+    "goods_rate_usd_per_kg": 0.43,
+    "freight_rate_usd_per_kg": 0.005,
+    "total_invoice_value_usd": 26100,
+    "currency": "USD",
+    "destination_country": "Bangladesh",
+    "transport_mode": "road_truck",
+    "freight_term": "freight_prepaid",
+    "values_note": "Values retained in this working example for arithmetic clarity; remove or further perturb before any public dataset release if the source owner has not approved publication."
+  },
+  "document_observations": {
+    "invoice": {
+      "goods_value_usd": 25800,
+      "freight_usd": 300,
+      "total_usd": 26100,
+      "references_lc": true,
+      "references_proforma": true,
+      "references_truck_receipt": true,
+      "source_country_claim": "India"
+    },
+    "packing_list": {
+      "package_count": 2400,
+      "net_weight_kg": 60000,
+      "gross_weight_kg": 60240,
+      "commodity_and_hs_code_align": true
+    },
+    "truck_receipt": {
+      "receipt_number_redacted": true,
+      "receipt_date_matches_invoice_date": true,
+      "net_weight_kg": 60000,
+      "gross_weight_kg": 60240,
+      "freight_prepaid_marking_visible": true,
+      "negotiability_marking": "NON-NEGOTIABLE COPY",
+      "original_to_order_of_bank_requirement_satisfied_by_inspected_copy": false
+    },
+    "documentary_credit": {
+      "lc_number_redacted": true,
+      "issue_date_precedes_shipment_documents": true,
+      "required_truck_receipt_form": "original drawn or endorsed to order of issuing bank",
+      "other_required_document_categories": [
+        "certificate_of_origin",
+        "shipment_advice_and_courier_evidence",
+        "phytosanitary_certificate",
+        "radioactivity_test_report",
+        "health_or_animal_feed_fitness_certificate",
+        "fumigation_certificate",
+        "additional_quantity_quality_classification_and_packaging_confirmations"
+      ]
+    },
+    "proforma_invoice": {
+      "commodity_quantity_rate_freight_and_total_align_with_invoice": true,
+      "lc_number_present_on_proforma": false,
+      "note": "The proforma predates LC issuance and is referenced by the LC and final invoice; absence of the later LC number on the earlier proforma is not automatically a discrepancy."
+    }
+  },
+  "findings": [
+    {
+      "finding_id": "F-001",
+      "severity": "high",
+      "category": "documentary_form_mismatch",
+      "status": "observed_in_inspected_copy",
+      "claim": "The inspected truck receipt is marked NON-NEGOTIABLE COPY, while the LC requires an original truck receipt drawn or endorsed to the order of the issuing bank.",
+      "evidence_refs": [
+        "truck_receipt",
+        "documentary_credit"
+      ],
+      "decision": "REQUEST_ORIGINAL_OR_HUMAN_REVIEW",
+      "caveat": "A separate compliant original may exist outside the inspected email packet; do not infer non-existence."
+    },
+    {
+      "finding_id": "F-002",
+      "severity": "medium",
+      "category": "packet_completeness",
+      "status": "not_observed_in_five_attachment_packet",
+      "claim": "Several LC-required certificate and shipment-advice categories are not among the five inspected attachments.",
+      "evidence_refs": [
+        "documentary_credit"
+      ],
+      "decision": "SEARCH_RELATED_MESSAGES_AND_REQUEST_MISSING_EVIDENCE",
+      "caveat": "Not observed in this packet is not equivalent to absent from the complete transaction file."
+    }
+  ],
+  "cross_document_checks": {
+    "quantity_arithmetic": "PASS",
+    "net_gross_weight_consistency": "PASS",
+    "goods_freight_total_arithmetic": "PASS",
+    "commodity_hs_consistency": "PASS",
+    "lc_reference_invoice_packing_list": "PASS",
+    "truck_receipt_freight_prepaid_marking": "PASS",
+    "truck_receipt_original_form_requirement": "FAIL_FOR_INSPECTED_COPY",
+    "overall_transaction_compliance": "NOT_DETERMINED"
+  },
+  "label_policy": {
+    "gold_label": false,
+    "current_label": "document_supported_provisional_adjudication",
+    "required_next_step": "Locate any separate original truck receipt and remaining LC-required documents; obtain domain-expert adjudication before upgrading label."
+  }
+}
