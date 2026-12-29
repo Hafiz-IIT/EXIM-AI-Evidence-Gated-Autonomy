@@ -121,3 +121,6 @@ The September–October 2025 invoices show a printed authorization issue-date co
 
 
 | RWD-EXIM-040 | MARGS EXIM / AYAZ wheat bran / Jun 2024 | Two invoice emails under bank-ACKed LC 094024010252 total 147,560 kg/USD 49,432.60 against 150,000 kg/USD 50,250 and PI /5, leaving 2,440 kg/USD 817.40. Both invoices reconcile at USD 0.330/kg goods plus USD 0.005/kg freight. | Positive near-full credit utilization control case. |
+
+
+| RWD-EXIM-041 | MARGS EXIM / AYAZ wheat bran / Jun–Jul 2024 | Two distinct invoice records under bank-ACKed LC 094024010250 total 146,076 kg/USD 48,935.46 against 150,000 kg/USD 50,250 and PI /4, leaving 3,924 kg/USD 1,314.54. Both values reconcile at USD 0.330/kg goods plus USD 0.005/kg freight. Invoice 047 has an original and later fresh email packet; the fresh packet supersedes the original. | Positive near-full utilization case with explicit version supersession. |
