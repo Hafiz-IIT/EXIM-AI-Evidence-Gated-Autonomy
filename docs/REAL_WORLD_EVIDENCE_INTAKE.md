@@ -169,3 +169,6 @@ The follow-up three-page FIEO Certificate of Origin for RWD-EXIM-031 matches the
 
 
 | RWD-EXIM-056 | MARGS EXIM / AYAZ wheat bran / Apr 2025 | Bank-issued LC 086325010611 and PI /3 specify 500,000 kg/USD 162,500 at FCA goods USD 0.320/kg plus freight USD 0.005/kg, with ±10% tolerance. Six unique invoices 006–011 total 531,424 kg/USD 172,712.80, within +10% ceilings 550,000 kg/USD 178,750. Invoice 007 is present in two separate threads with identical body/values; it is deduplicated as one shipment. | Within-tolerance cumulative LC case and email deduplication control. |
+
+
+| RWD-EXIM-057 | MARGS EXIM / AYAZ wheat bran / Apr–May 2025 | Bank-issued LC 086325010674 and PI /4 specify 500,000 kg/USD 162,500 at FCA goods USD 0.320/kg plus freight USD 0.005/kg, with ±10% tolerance. Invoices 012 (174,048 kg/USD 56,565.60), 013 (96,052 kg/USD 31,216.90), 014 (96,052 kg/USD 31,216.90), 017 (75,036 kg/USD 24,386.70) and 018 (102,000 kg/USD 33,150) total 543,188 kg/USD 176,536.10, within +10% ceilings 550,000 kg/USD 178,750. Invoice 014 email body introduction says Inv. 013 but subject/reference identify 014. | Within-tolerance cumulative LC case plus invoice email label inconsistency. |
