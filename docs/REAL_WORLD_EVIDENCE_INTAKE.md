@@ -178,3 +178,6 @@ The follow-up three-page FIEO Certificate of Origin for RWD-EXIM-031 matches the
 
 
 | RWD-EXIM-059 | Nowrangroy Agro / Master Agro wheat bran / Nov–Dec 2023 | Bank-issued LC 087323011048 and PI NAPL/FL/23/2023-24/1 specify 300,000 kg/USD 93,000 at USD 0.300/kg goods plus USD 0.010/kg freight. Invoice 015 final LEO SB 5603647 reports 149,650 kg/USD 45,453.50; invoice 016 SB 5779538 reports 149,850 kg/USD 46,453.50 with invoice/packing list/LEO aligned. Combined 299,500 kg/USD 91,907 leaves 500 kg/USD 1,093. | Near-exact LC utilization and final customs LEO chain; invoice015 signed commercial invoice split missing. |
+
+
+| RWD-EXIM-060 | Nowrangroy Agro / Master Agro wheat bran / Oct–Nov 2023 | Bank-issued LC 087323010916 and PI /1 specify 300,000 kg/USD 93,000 at USD 0.300/kg goods plus USD 0.010/kg freight. Invoice 011 final LEO SB 4985520 (124,986 kg/USD 38,745.66), 012 SB 5028303 (87,986 kg/USD 27,275.66) and 013 SB 5188964 (79,920 kg/USD 24,775.20) total 292,892 kg/USD 90,796.52, leaving 7,108 kg/USD 2,203.48. | Near-full LC utilization with three final customs LEOs; preserve net/gross fields and separate license-rate approval. |
