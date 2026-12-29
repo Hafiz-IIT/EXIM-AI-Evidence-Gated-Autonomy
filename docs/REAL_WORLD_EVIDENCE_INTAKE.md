@@ -154,3 +154,6 @@ The follow-up three-page FIEO Certificate of Origin for RWD-EXIM-031 matches the
 
 
 | RWD-EXIM-051 | MARGS EXIM / AYAZ wheat bran / Dec 2025–Feb 2026 | Bank-issued MT700 LC 086325012036 and PI /2 specify 150,000 kg/USD 39,750 at goods USD 0.260/kg plus freight USD 0.005/kg. Invoice 009 (75,000 kg/USD 19,875) and 011 (69,810 kg/USD 18,499.65) total 144,810 kg/USD 38,374.65, leaving 5,190 kg/USD 1,375.35. Original latest shipment date was 13-Jan-2026; MT707 Amendment 01 dated 09-Feb extends it to 23-Feb and expiry to 16-Mar, so invoice 011 dated 15-Feb is within amended window. | Amendment-provenance case; correction message fields and final bank presentation remain open. |
+
+
+| RWD-EXIM-052 | MARGS EXIM / AYAZ wheat bran / Oct 2025 | Bank-issued LC 086325011632 and PI /1 specify 190,000 kg/USD 55,100 at FCA goods USD 0.285/kg plus freight USD 0.005/kg, with ±10% tolerance and total drawings capped including tolerance. Invoice 028 (100,048 kg/USD 29,013.92) and 029 (102,012 kg/USD 29,583.48) total 202,060 kg/USD 58,597.40, above base but below +10% ceilings 209,000 kg/USD 60,610. | Within-tolerance cumulative shipment case; confirm full drawing ledger. |
