@@ -67,3 +67,5 @@ No external LLM/API key is needed for these steps. External model tests remain d
 | RWD-EXIM-021 | GAA / AYAZ wheat bran / Dec 2022 | Invoice GTE/075 and LEO SB 6539102 agree on 3,081 packages and 114,613.2 kg gross. Five-truck checklist allocations sum exactly to shipment totals. | Provisional; obtain individual truck receipts and full LC negotiation set. |
 
 | RWD-EXIM-022 | Nowrangroy Agro / AYAZ wheat bran / Mar 2023 | Invoice, packing list, authenticated SWIFT FIN 700, PI and bilty reconcile on 2,700 bags, 99,900 kg net, 100,035 kg gross and USD 33,966 invoice value under USD 34,000 credit; partial shipments allowed. | Provisional positive cross-document case; obtain final bank presentation, confirm receipt original/copy clauses, LEO and certificates. |
+
+| RWD-EXIM-023 | Nowrangroy Agro / Master Agro wheat bran / Dec 2023 | Invoice EXP/23/16 and LEO SB 5779538 agree on 4,050 bags and 150,053 kg gross. Six vehicle allocations (675 bags each) sum to the shipment totals. LC 087323011048 and amendment 1 are referenced but not attached. | Provisional positive cross-source case; obtain MT700/MT707 and final bank/transport presentation. |
