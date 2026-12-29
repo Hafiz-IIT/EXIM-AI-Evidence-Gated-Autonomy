@@ -12,7 +12,7 @@ Five attachments from one 26 November 2026 email were opened and inspected page-
 4. Documentary credit / LC (3 pages; machine-readable SWIFT text)
 5. Proforma invoice (1 page)
 
-The email body identifies the transaction as a 60 MT chick-pea-bran shipment and names the invoice, LC and proforma identifiers. The packet was cross-read against the actual page images, not classified by attachment filename alone.
+The email body identifies the transaction as a a chick-pea-bran shipment and names the invoice, LC and proforma identifiers. The packet was cross-read against the actual page images, not classified by attachment filename alone.
 
 ## Cross-document checks
 
@@ -32,7 +32,7 @@ The email body identifies the transaction as a 60 MT chick-pea-bran shipment and
 - The **non-negotiable copy vs original-to-bank requirement** is the only material mismatch established from the inspected five-file packet.
 - Do not mark the shipment as globally compliant or non-compliant based on this partial email packet.
 - Do not infer missing documents from filenames. Search the surrounding email thread and related messages for the other required instruments before assigning a final discrepancy status.
-- The real source PDFs remain private. The JSON fixture is deliberately transformed and must never be represented as raw source data or an exact transaction record.
+- The real source PDFs remain private. The JSON fixture is deliberately transformed (including consistently perturbed numeric values) and must never be represented as raw source data or an exact transaction record.
 - Human adjudication by an experienced customs/documentation professional is still required before calling any label gold-standard.
 
 ## Reproduction
