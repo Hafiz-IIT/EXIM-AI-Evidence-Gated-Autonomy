@@ -95,7 +95,7 @@ The project is grounded in long-running exposure to export-import and logistics 
 
 ## Real-world evidence intake
 
-A controlled, redacted real-document intake has begun. See [docs/REAL_WORLD_EVIDENCE_INTAKE.md](docs/REAL_WORLD_EVIDENCE_INTAKE.md) for the three inspected packet summaries, confirmed discrepancy patterns, unresolved checks and next offline validation steps. Original commercial PDFs remain private; no case is labelled gold.
+A controlled, redacted real-document intake now contains 18 case fixtures spanning 2021–2026, including cross-document reconciliations, workbook contamination, authorization-ledger sequences, missing originals and unresolved LC/certificate checks. See [docs/REAL_WORLD_EVIDENCE_INTAKE.md](docs/REAL_WORLD_EVIDENCE_INTAKE.md) for the packet-level register and open evidence requests. Original commercial PDFs remain private; no case is labelled gold, and a case's absence from one email packet is not treated as proof it is absent from the wider transaction.
 
 ## Research boundary
 
