@@ -95,7 +95,7 @@ The project is grounded in long-running exposure to export-import and logistics 
 
 ## Real-world evidence intake
 
-A controlled, redacted real-document intake now contains 27 cross-referenced case records spanning Nov 2021–Nov 2026: RWD-EXIM-001 is maintained in this repository, and RWD-EXIM-002 through RWD-EXIM-027 are maintained in EXIM Document Truth Bench (26 fixtures), including cross-document reconciliations, workbook contamination, authorization-ledger sequences, missing originals and unresolved LC/certificate checks. See [docs/REAL_WORLD_EVIDENCE_INTAKE.md](docs/REAL_WORLD_EVIDENCE_INTAKE.md) for the packet-level register and open evidence requests. Original commercial PDFs remain private; no case is labelled gold, and a case's absence from one email packet is not treated as proof it is absent from the wider transaction.
+A controlled, redacted real-document intake is tracked through 61 provisional case records spanning Nov 2021–Nov 2026: RWD-EXIM-001 is maintained in this repository, and RWD-EXIM-002 through RWD-EXIM-061 (60 transformed fixtures) are registered in EXIM Document Truth Bench. The cases cover cross-document reconciliations, workbook contamination, authorization-ledger sequences, missing originals, version conflicts and unresolved LC/certificate checks. Original commercial PDFs remain private; none of the cases is independently adjudicated as a gold label, and mailbox-wide review is not complete. See [docs/REAL_WORLD_EVIDENCE_INTAKE.md](docs/REAL_WORLD_EVIDENCE_INTAKE.md) for the packet-level register and open evidence requests. Original commercial PDFs remain private; no case is labelled gold, and a case's absence from one email packet is not treated as proof it is absent from the wider transaction.
 
 ## Research boundary
 
