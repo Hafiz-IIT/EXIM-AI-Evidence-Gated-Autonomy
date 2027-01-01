@@ -1,0 +1,73 @@
+name: E3 local development-only pilot
+
+on:
+  push:
+    branches:
+      - "research/exp3-local-development-20270101"
+    paths:
+      - ".github/workflows/exp3-local-development-pilot.yml"
+      - "experiments/exp3_real_models/model_config.local_development.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  development-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OLLAMA_LOCAL_TOKEN: local-no-auth
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_KEEP_ALIVE: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Prepare synthetic blinded tasks and check the local-only configuration
+        run: |
+          python scripts/generate_benchmark_v04.py
+          python scripts/prepare_exp3_tasks.py
+          python scripts/prepare_exp3_tasks.py --verify-only
+          python - <<'PY'
+          import json
+          cfg=json.load(open('experiments/exp3_real_models/model_config.local_development.json'))
+          assert cfg['freeze']['status']=='not_frozen'
+          assert all(m['base_url']=='http://127.0.0.1:11434/v1' and m['input_usd_per_1k_tokens']==m['output_usd_per_1k_tokens']==0 for m in cfg['models'].values())
+          assert cfg['settings']['max_preflight_estimated_cost_usd']==0
+          PY
+      - name: Install and start local Ollama
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          nohup ollama serve > /tmp/ollama.log 2>&1 &
+          for attempt in $(seq 1 45); do
+            if curl -fsS http://127.0.0.1:11434/api/tags >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/ollama.log
+          exit 1
+      - name: Pull local model weights and capture runtime identities
+        run: |
+          ollama pull qwen2.5:0.5b
+          ollama pull llama3.2:1b
+          mkdir -p results/exp3_local_development/metadata
+          ollama list > results/exp3_local_development/metadata/ollama-models.txt
+          curl -fsS http://127.0.0.1:11434/api/tags > results/exp3_local_development/metadata/ollama-model-digests.json
+          curl -fsS http://127.0.0.1:11434/api/version > results/exp3_local_development/metadata/ollama-version.json
+          cp results/exp3_real_models/public/task_manifest.json results/exp3_local_development/metadata/
+          cp experiments/exp3_real_models/model_config.local_development.json results/exp3_local_development/metadata/
+      - name: Run bounded same-model and two-family development conditions (4 tasks each)
+        run: |
+          for condition in development_same_model development_two_families; do
+            python scripts/run_exp3_real_models.py --config experiments/exp3_real_models/model_config.local_development.json --split development --condition "${condition}" --max-tasks 4 --output-dir results/exp3_local_development/runs
+          done
+      - name: Publish model outputs and development scoring only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e3-local-development-only
+          path: results/exp3_local_development/
+          if-no-files-found: warn
+          retention-days: 90

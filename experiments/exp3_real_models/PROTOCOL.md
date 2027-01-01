@@ -2,7 +2,7 @@
 
 ## Status
 
-Harness and blinded task preparation implemented. **No external model/API experiment has been run or claimed.** The current real-model study uses Evidence Gate v1 only. A separately labeled reconstruction of the archived v2/v3 behavior now reproduces the recovered deterministic artifacts, but it is not treated as the historical source or silently substituted into this model study.
+Harness and blinded task preparation implemented. **No hosted model/API or complete frozen evaluation has been run or claimed.** A [bounded actual local development pilot](local_development_pilot_20270101/RESULTS_REVIEW.md) is now archived; all eight development case-condition outcomes escalated on schema failure. It is not the final holdout. The current real-model study uses Evidence Gate v1 only. A separately labeled reconstruction of the archived v2/v3 behavior now reproduces the recovered deterministic artifacts, but it is not treated as the historical source or silently substituted into this model study.
 
 ## Frozen design
 

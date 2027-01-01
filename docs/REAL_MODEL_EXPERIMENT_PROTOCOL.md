@@ -3,7 +3,7 @@
 ## Current evidence boundary
 
 - A limited local, direct-model synthetic evaluation has been executed on C10 and C11 with Qwen 2.5 0.5B and Llama 3.2 1B. See [the archived results and limitations](../experiments/local_open_model_smoke/RESULTS_REVIEW.md). It is not the frozen extractor/verifier study and is not operational-document validation.
-- The frozen Experiment 3 v0.4 harness is implemented and prepared for offline validation. No hosted-provider or full frozen extractor/verifier evaluation is claimed.
+- The frozen Experiment 3 v0.4 harness is implemented; a [bounded actual local development-only pilot](../experiments/exp3_real_models/local_development_pilot_20270101/RESULTS_REVIEW.md) ran 24 role calls and retained eight schema-failure escalations. No hosted-provider or full frozen extractor/verifier evaluation is claimed.
 - The separately recovered C0–C14 protocol and its dry-run fixtures live under [experiments/exp3_c0_c14](../experiments/exp3_c0_c14/). Its scored run is separate and is blocked unless provider qualification and authorization are satisfied.
 - Original historical v2/v3 executable logic was not recovered. Issue #3 was closed for an explicitly labeled artifact-constrained reconstruction, not recovery of the original source.
 
