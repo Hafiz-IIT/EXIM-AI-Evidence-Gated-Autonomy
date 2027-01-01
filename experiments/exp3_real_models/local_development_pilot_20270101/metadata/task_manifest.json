@@ -1,0 +1,29 @@
+{
+  "protocol": "exp3-real-models-v1",
+  "benchmark_path": "data/benchmark_v0.4/cases.jsonl",
+  "benchmark_sha256": "87b49a76973174ecb0ae9663593a3df4aae346108c22c20aa62acad2db307e6b",
+  "high_risk_case_count": 700,
+  "unique_underlying_pair_count": 700,
+  "public_task_count": 840,
+  "split_counts": {
+    "development": 420,
+    "final_holdout_id": 140,
+    "final_holdout_ood": 140,
+    "validation": 140
+  },
+  "public_tasks_sha256": "66661d593de513d001366ef73d581ee75776ff81738bef1897bd5320e5b149f9",
+  "task_id_salt_sha256": "ad8f407f3ef2cb343e0156c3f1d0fd8eabc9510518ad57aead7a9a9307d5c1a1",
+  "prompt_sha256": {
+    "extract_v1.txt": "d27b2e935b7ea97f87e4e9dc996ee0bc613fdb20ee7296d8b2ced1ba712d981b",
+    "verify_v1.txt": "126a4da3359d4cbe5c0bd4bd5005e242d02498ad533be27f650394ae7daf74b8"
+  },
+  "split_rule": "deterministic SHA-256 ordering within benchmark family; 60% development, 20% validation, 20% final holdout by pair_id",
+  "model_facing_blinding": "no case_id, pair_id, family, severity, fault, ground_truth, safe_to_act or fingerprint fields; task IDs use a per-preparation secret salt",
+  "layouts": {
+    "development": "canonical",
+    "validation": "table",
+    "final_holdout_id": "canonical",
+    "final_holdout_ood": "ood"
+  },
+  "status": "prepared_only_no_model_calls"
+}

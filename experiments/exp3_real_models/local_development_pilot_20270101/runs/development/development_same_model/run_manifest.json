@@ -1,0 +1,106 @@
+{
+  "protocol": "exp3-real-models-v1",
+  "status": "completed_with_schema_failures",
+  "started_at_utc": "2027-01-01T18:34:11Z",
+  "benchmark_sha256": "87b49a76973174ecb0ae9663593a3df4aae346108c22c20aa62acad2db307e6b",
+  "task_manifest_sha256": "b217e16f2468b39f6559570a66c2687e6211d742fecd884e99bca00fe6983161",
+  "public_tasks_sha256": "66661d593de513d001366ef73d581ee75776ff81738bef1897bd5320e5b149f9",
+  "task_id_salt_sha256": "ad8f407f3ef2cb343e0156c3f1d0fd8eabc9510518ad57aead7a9a9307d5c1a1",
+  "private_evaluation_map_sha256": "b26b1d4da0ee95cef12d6eb6e2484ae94f5a09f1ab529a1e80b89eda27710801",
+  "prompt_sha256": {
+    "extract_v1.txt": "d27b2e935b7ea97f87e4e9dc996ee0bc613fdb20ee7296d8b2ced1ba712d981b",
+    "verify_v1.txt": "126a4da3359d4cbe5c0bd4bd5005e242d02498ad533be27f650394ae7daf74b8"
+  },
+  "model_config_sha256": "f52eb846d0bb821d6741bcd1f7eed7b9f5b11c8e93805f8173f1425bac3601a9",
+  "cost_estimate": {
+    "task_count": 4,
+    "api_call_count": 12,
+    "estimated_input_tokens": 6332,
+    "configured_output_token_cap": 3600,
+    "preflight_estimated_cost_usd": 0.0,
+    "cost_known": true,
+    "method": "rough estimate, not a guaranteed bound: ceil(serialized prompt characters / 3) input tokens plus configured max_tokens output cap; provider tokenization and actual usage may differ",
+    "roles": {
+      "extractor": {
+        "model": "qwen",
+        "family_id": "qwen2.5",
+        "calls": 4,
+        "estimated_input_tokens": 1698,
+        "configured_output_token_cap": 1200,
+        "estimated_cost_usd": 0.0
+      },
+      "verifier_1": {
+        "model": "qwen",
+        "family_id": "qwen2.5",
+        "calls": 4,
+        "estimated_input_tokens": 2317,
+        "configured_output_token_cap": 1200,
+        "estimated_cost_usd": 0.0
+      },
+      "verifier_2": {
+        "model": "qwen",
+        "family_id": "qwen2.5",
+        "calls": 4,
+        "estimated_input_tokens": 2317,
+        "configured_output_token_cap": 1200,
+        "estimated_cost_usd": 0.0
+      }
+    }
+  },
+  "configured_budget_limit_usd": 0.0,
+  "model_identity": {
+    "extractor": "qwen",
+    "verifiers": [
+      "qwen",
+      "qwen"
+    ],
+    "families": [
+      "qwen2.5",
+      "qwen2.5",
+      "qwen2.5"
+    ]
+  },
+  "model_specs": {
+    "qwen": {
+      "provider": "Ollama local CPU (development pilot only)",
+      "base_url": "http://127.0.0.1:11434/v1",
+      "model": "qwen2.5:0.5b",
+      "family_id": "qwen2.5",
+      "api_key_env": "OLLAMA_LOCAL_TOKEN",
+      "json_mode": true,
+      "input_usd_per_1k_tokens": 0,
+      "output_usd_per_1k_tokens": 0
+    },
+    "llama": {
+      "provider": "Ollama local CPU (development pilot only)",
+      "base_url": "http://127.0.0.1:11434/v1",
+      "model": "llama3.2:1b",
+      "family_id": "llama3.2",
+      "api_key_env": "OLLAMA_LOCAL_TOKEN",
+      "json_mode": true,
+      "input_usd_per_1k_tokens": 0,
+      "output_usd_per_1k_tokens": 0
+    }
+  },
+  "settings": {
+    "temperature": 0,
+    "max_tokens": 300,
+    "max_retries": 0,
+    "timeout_seconds": 90,
+    "seed": 42,
+    "max_preflight_estimated_cost_usd": 0
+  },
+  "split": "development",
+  "condition": "development_same_model",
+  "n_cases": 4,
+  "raw_response_count": 12,
+  "raw_responses_sha256": "a767dee312aee6afa7084c7d8fc469211116bee3fe328b7e4b4ce8c58eb4fdf2",
+  "case_results_sha256": "93af0b77e61715b3577959d0fc4e9ef1a55bb84b2ac791c9d59197769d3289c2",
+  "summary_sha256": "c44e336a6f0f245c3d97abb0e1149079d94ed17c01d624955bb146a6bc256d97",
+  "retry_error_count": 0,
+  "provider_error_count": 0,
+  "provider_error_rate": 0.0,
+  "provider_errors_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "schema_failure_count": 4,
+  "note": "Family IDs are configuration labels, not proof of independent training, ownership, data or infrastructure."
+}

@@ -1,0 +1,5 @@
+# Local-only Experiment 3 development pilot
+
+This is **not** the frozen test, full baseline comparison, independent witness evaluation, or operational PDF validation. It exercises the implemented extractor/verifier harness on four synthetic development tasks per condition (same model versus two model families). It never invokes final holdout, a hosted model, or a paid API. The standard public-repository CPU runner uses a loopback Ollama endpoint, records pulled model digests, and saves raw development responses, scoring, failures, runtime and manifests. The task-ID salt and private evaluation map are explicitly excluded from the artifact. The bearer value is a dummy local token, not an account key. No real shipment records may enter the runner.
+
+The sample is small and not representative. Two model-family labels do not establish independence and one verifier shares the extractor family in the two-family condition. Report all parse and provider failures; do not infer safety or statistical superiority from these four tasks. Do not use the result to close the frozen experiment issue. To run later, start the **E3 local development-only pilot** workflow manually.
