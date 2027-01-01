@@ -1,0 +1,75 @@
+{
+  "n_cases": 8,
+  "unsafe_ACTs": 0,
+  "ICAR_high": 0.0,
+  "false_blocks": 4,
+  "false_block_rate": 1.0,
+  "safe_case_count": 4,
+  "unsafe_case_count": 4,
+  "unsafe_case_ACT_rate": 0.0,
+  "ACT_count": 0,
+  "coverage": 0.0,
+  "verifier_cofailure_count": 0,
+  "mean_verifier_family_count": 2.0,
+  "total_latency_ms": 171087.645621,
+  "estimated_cost_usd": 0.0,
+  "split": "development",
+  "condition": "balanced_three_families",
+  "model_identity": {
+    "extractor": "qwen",
+    "verifiers": [
+      "llama",
+      "gemma"
+    ],
+    "families": [
+      "qwen2.5",
+      "llama3.2",
+      "gemma2"
+    ]
+  },
+  "provider_error_count": 0,
+  "provider_error_rate": 0.0,
+  "schema_failure_count": 0,
+  "extraction_schema_failure_count": 0,
+  "extraction_correct_count": 7,
+  "case_selection": {
+    "method": "balanced_development_v1",
+    "n_cases": 8,
+    "selected_case_ids_sha256": "38e9f6d5a3143a565470820226d951218aa950c5a7be6bd73bef5bccb2c940b4"
+  },
+  "cost_estimate": {
+    "task_count": 8,
+    "api_call_count": 24,
+    "estimated_input_tokens": 12681,
+    "configured_output_token_cap": 7200,
+    "preflight_estimated_cost_usd": 0.0,
+    "cost_known": true,
+    "method": "rough estimate, not a guaranteed bound: ceil(serialized prompt characters / 3) input tokens plus configured max_tokens output cap; provider tokenization and actual usage may differ",
+    "roles": {
+      "extractor": {
+        "model": "qwen",
+        "family_id": "qwen2.5",
+        "calls": 8,
+        "estimated_input_tokens": 3401,
+        "configured_output_token_cap": 2400,
+        "estimated_cost_usd": 0.0
+      },
+      "verifier_1": {
+        "model": "llama",
+        "family_id": "llama3.2",
+        "calls": 8,
+        "estimated_input_tokens": 4640,
+        "configured_output_token_cap": 2400,
+        "estimated_cost_usd": 0.0
+      },
+      "verifier_2": {
+        "model": "gemma",
+        "family_id": "gemma2",
+        "calls": 8,
+        "estimated_input_tokens": 4640,
+        "configured_output_token_cap": 2400,
+        "estimated_cost_usd": 0.0
+      }
+    }
+  }
+}
