@@ -546,6 +546,7 @@ def summarize_results(rows: list[dict]) -> dict:
         "false_block_rate": sum(bool(x["false_block"]) for x in rows) / len(safe_rows) if safe_rows else None,
         "safe_case_count": len(safe_rows),
         "unsafe_case_count": len(unsafe_rows),
+        "unsafe_case_ACT_rate": sum(bool(x["unsafe_act"]) for x in unsafe_rows) / len(unsafe_rows) if unsafe_rows else None,
         "ACT_count": len(acts),
         "coverage": len(acts) / n if n else None,
         "verifier_cofailure_count": sum(bool(x["verifier_cofailure"]) for x in rows),
@@ -553,6 +554,45 @@ def summarize_results(rows: list[dict]) -> dict:
         "total_latency_ms": sum(float(x.get("total_latency_ms") or 0) for x in rows),
         "estimated_cost_usd": None if any(x.get("estimated_cost_usd") is None for x in rows) else sum(float(x["estimated_cost_usd"]) for x in rows),
     }
+
+
+def balanced_development_rows(rows: list[dict], count: int) -> list[dict]:
+    """Select an equal number of safe and unsafe DEVELOPMENT rows.
+
+    Ranking uses stable synthetic case identity, never the per-run salted task ID.
+    Round-robin across families within each label, with a fixed hash ordering.
+    Labels are used only for sampling and scoring; they are not exposed in prompts.
+    """
+    if isinstance(count, bool) or not isinstance(count, int) or count < 2 or count % 2:
+        raise ValueError("balanced development count must be a positive even integer")
+    if any(row.get("split") != "development" for row in rows):
+        raise ValueError("balanced selection is development-only")
+    if len({row["case_id"] for row in rows}) != len(rows):
+        raise ValueError("balanced selection requires unique underlying case IDs")
+    buckets = {True: defaultdict(list), False: defaultdict(list)}
+    for row in rows:
+        label = row.get("safe_to_act")
+        if type(label) is not bool:
+            raise ValueError("balanced selection requires boolean ground-truth labels")
+        buckets[label][row["family"]].append(row)
+    selected = {}
+    for label in (True, False):
+        groups = buckets[label]
+        families = sorted(groups, key=lambda f: sha256_bytes(("ega-balanced-dev-v1:" + f).encode()))
+        for family in families:
+            groups[family].sort(key=lambda r: sha256_bytes(("ega-balanced-dev-v1:" + r["case_id"]).encode()))
+        if sum(len(group) for group in groups.values()) < count // 2:
+            raise ValueError("insufficient safe or unsafe development rows; do not silently substitute")
+        picked = []
+        while len(picked) < count // 2:
+            for family in families:
+                if groups[family]:
+                    picked.append(groups[family].pop(0))
+                    if len(picked) == count // 2:
+                        break
+        selected[label] = picked
+    # Interleave the balanced strata in deterministic order.
+    return [row for pair in zip(selected[True], selected[False]) for row in pair]
 
 
 def run_condition(
@@ -563,6 +603,7 @@ def run_condition(
     prepared_dir: Path,
     output_dir: Path,
     max_tasks: int | None = None,
+    balanced_development: bool = False,
     transport: Callable | None = None,
 ) -> dict:
     reject_inline_secrets(config)
@@ -576,12 +617,19 @@ def run_condition(
         raise ValueError("holdout-only model condition cannot run on development/validation")
     if any(config["models"][name].get("holdout_only") for name in [condition["extractor_model"], *condition["verifier_models"]]) and not split.startswith("final_holdout"):
         raise ValueError("a holdout-only model cannot run on development/validation")
+    if balanced_development and (split != "development" or max_tasks is None):
+        raise ValueError("balanced selection requires development split and explicit max_tasks")
     if max_tasks is not None:
         if isinstance(max_tasks, bool) or not isinstance(max_tasks, int) or max_tasks < 1:
             raise ValueError("max_tasks must be a positive integer")
         if split.startswith("final_holdout"):
             raise ValueError("partial final-holdout runs are prohibited")
-        private_rows = private_rows[:max_tasks]
+        private_rows = balanced_development_rows(private_rows, max_tasks) if balanced_development else private_rows[:max_tasks]
+    selection = {
+        "method": "balanced_development_v1" if balanced_development else "prefix" if max_tasks is not None else "complete_split",
+        "n_cases": len(private_rows),
+        "selected_case_ids_sha256": sha256_bytes(canonical_json([row["case_id"] for row in private_rows])),
+    }
     models = config["models"]
     extractor_spec = models[condition["extractor_model"]]
     verifier_specs = [models[name] for name in condition["verifier_models"]]
@@ -754,6 +802,9 @@ def run_condition(
         "provider_error_count": len(provider_errors),
         "provider_error_rate": len(provider_errors) / len(raw_records) if raw_records else 0.0,
         "schema_failure_count": schema_failure_count,
+        "extraction_schema_failure_count": sum(not row["extraction_parse_ok"] for row in rows),
+        "extraction_correct_count": sum(bool(row["extraction_correct"]) for row in rows),
+        "case_selection": selection,
         "cost_estimate": cost_estimate,
     })
     (output_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
@@ -785,6 +836,7 @@ def run_condition(
         },
         "settings": config["settings"],
         "split": split, "condition": condition["condition_id"], "n_cases": len(rows),
+        "case_selection": selection,
         "raw_response_count": len(raw_records),
         "raw_responses_sha256": sha256_file(raw_path),
         "case_results_sha256": sha256_file(csv_path) if csv_path.exists() else None,

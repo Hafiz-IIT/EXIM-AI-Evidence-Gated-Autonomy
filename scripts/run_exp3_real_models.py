@@ -23,8 +23,11 @@ def main():
     parser.add_argument("--condition", required=True)
     parser.add_argument("--output-dir", type=Path, default=Path("results/exp3_real_models/runs"))
     parser.add_argument("--max-tasks", type=int)
+    parser.add_argument("--balanced-development", action="store_true", help="Development only: equal safe/unsafe rows, family-diverse stable selection.")
     parser.add_argument("--confirm-final-holdout", action="store_true")
     args = parser.parse_args()
+    if args.balanced_development and (args.split != "development" or args.max_tasks is None):
+        parser.error("--balanced-development requires development split and --max-tasks")
     if args.split.startswith("final_holdout"):
         if not args.confirm_final_holdout:
             parser.error("final holdout requires --confirm-final-holdout")
@@ -38,7 +41,7 @@ def main():
         config=config, condition=condition, split=args.split,
         prepared_dir=args.prepared_dir,
         output_dir=args.output_dir / args.split / args.condition,
-        max_tasks=args.max_tasks,
+        max_tasks=args.max_tasks, balanced_development=args.balanced_development,
     )
     print(json.dumps(result, indent=2))
 
