@@ -8,6 +8,7 @@
 - local Ollama evaluation for C10 missing invoice and C11 missing packing list
 - hidden-label evaluator, raw response capture and claim ledger
 - tests and CI
+- offline evidence-trust v2–v5 experiment implementations; blinded v0.4 Experiment 3 preparation and separate C0–C14 dry-run harness
 
 ## Latest local model result
 Run [52154196887](https://github.com/Hafiz-IIT/EXIM-AI-Evidence-Gated-Autonomy/actions/runs/52154196887) evaluated 50 cases per fault family (25 HIGH, 25 LOW) using Qwen 2.5 0.5B and Llama 3.2 1B.
@@ -28,7 +29,11 @@ See [RESULTS_REVIEW.md](experiments/local_open_model_smoke/RESULTS_REVIEW.md). T
 
 ## Real-world document evidence intake
 
-- 27 cross-referenced real-source case records are now registered across the flagship intake and companion document-truth benchmark: RWD-EXIM-001 is maintained here; RWD-EXIM-002–027 are represented by 26 redacted/transformed fixtures in the companion repository.
-- Source packets are documented with unresolved evidence requests; none is independently adjudicated or gold-labelled. The mailbox review is ongoing, not exhaustive.
-- Recent additions include a September 2025 duplicate invoice/receipt identifier case, an October 2025 fresh-invoice one-cent correction and original-receipt presentation case, and an October 2024 cross-LC proforma goods-rate conflict with an email attachment-manifest mismatch.
-- Raw commercial PDFs and unredacted OCR remain private. Absence from an email packet is not treated as global absence; no fraud, customs-compliance or regulatory conclusion is inferred.
+- The cross-repository register records 61 provisional source-derived cases: one in this repository and 60 transformed fixtures in EXIM Document Truth Bench. Earlier case counts are not additive.
+- None is independently adjudicated or gold-labelled. Mailbox review is ongoing and not exhaustive.
+- Original commercial PDFs, identifiers and unredacted OCR remain private. Absence from an inspected packet is not global absence, and no regulatory conclusion is inferred.
+
+## Separate pending real-model evaluation
+
+- The frozen extractor/verifier study in issue #4 is distinct from the executed local direct-model pilot above. No complete scored run or hosted-provider result is claimed.
+- Provider entitlement and exact model identities must be verified before freezing any zero-spend run. Offline dry-run checks are not real-model results.

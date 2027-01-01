@@ -1,111 +1,36 @@
-# Real-Model Experiment Protocol — Experiment 3
+# Real-model evaluation: separate experimental tracks
 
-## Purpose
-Replace synthetic extraction/verifier error probabilities with actual model outputs while keeping benchmark truth hidden and fixed.
+## Current evidence boundary
 
-## Status
-Protocol only. No external LLM/API experiment is claimed.
+- A limited local, direct-model synthetic evaluation has been executed on C10 and C11 with Qwen 2.5 0.5B and Llama 3.2 1B. See [the archived results and limitations](../experiments/local_open_model_smoke/RESULTS_REVIEW.md). It is not the frozen extractor/verifier study and is not operational-document validation.
+- The frozen Experiment 3 v0.4 harness is implemented and prepared for offline validation. No hosted-provider or full frozen extractor/verifier evaluation is claimed.
+- The separately recovered C0–C14 protocol and its dry-run fixtures live under [experiments/exp3_c0_c14](../experiments/exp3_c0_c14/). Its scored run is separate and is blocked unless provider qualification and authorization are satisfied.
+- Original historical v2/v3 executable logic was not recovered. Issue #3 was closed for an explicitly labeled artifact-constrained reconstruction, not recovery of the original source.
 
-## Freeze before running
-- benchmark cases and test split;
-- extraction prompts;
-- verifier rubrics;
-- Evidence Gate v1/v2/v3 policies;
-- evaluation metrics;
-- model/version identifiers;
-- temperature/seed settings;
-- maximum retries.
+## Track A: existing direct-agent pilot
 
-## Model roles
-Use at least three independently developed model families where available:
-1. generator/extractor;
-2. verifier A;
-3. verifier B.
+`scripts/run_real_model_experiment.py` sends observable evidence and the proposed action to an OpenAI-compatible endpoint and scores strict JSON output against hidden labels; malformed responses are counted as INVALID. `scripts/run_model_matrix.py` supports paired model comparison and risk-stratified co-failure analysis. It does not implement separate extractor/verifier roles. The observed results, model IDs and limitations are in the linked results review.
 
-A same-model self-verification condition remains as a baseline.
-
-## Procedure
-1. Render synthetic JSON cases into varied document-like text/layout representations.
-2. Hide ground truth and fault labels.
-3. Run extraction.
-4. Run classification.
-5. Run same-model and cross-model verification.
-6. Record exact prompts, outputs, model version, timestamp, latency, and cost.
-7. Feed only observable outputs to frozen controllers.
-8. Evaluate against hidden benchmark truth after all outputs are saved.
-
-## Primary metrics
-HIGH-risk incorrect consequential action rate, false authorization, false blocking, co-failure rate, cascade depth/action reach, coverage, escalation rate, latency, and monetary cost.
-
-## Required analyses
-Same-model vs cross-model verifier co-failure; confidence/calibration; Evidence Gate v1/v2/v3; provenance attacks; model-family holdout; prompt perturbation; document-format OOD split.
-
-## Integrity rule
-No policy thresholds may be changed after inspecting test-set results. Any changed policy becomes a new preregistered experiment on a fresh holdout.
-
-
-## Executable runner status
-
-An OpenAI-compatible client and hidden-label runner are now available at
-`scripts/run_real_model_experiment.py`. It sends only each case's observable
-evidence and proposed action. It does not send `ground_truth`, `fault`,
-`family`, `severity`, or `safe_to_act` to the model. The local scorer
-compares the model's strict JSON decision with the hidden labels and with
-Evidence Gate v1/v2. Invalid model responses are counted as INVALID rather
-than repaired into a guessed decision.
-
-Example local run with an OpenAI-compatible Ollama endpoint:
+Local example (requires an installed local endpoint and model; no API key required):
 
 ```bash
 python scripts/generate_benchmark_v04.py
-# Set EGA_MODEL to an installed local model name.
+# Set EGA_MODEL to a locally installed model; default base is http://localhost:11434/v1.
 python scripts/run_real_model_experiment.py --limit 20 --output results/real_model/ollama-smoke.jsonl
-# Full 1,400-case run after inspecting the smoke output:
-python scripts/run_real_model_experiment.py --limit 1400 --output results/real_model/ollama-full.jsonl
 ```
 
-Configuration:
-- `EGA_API_BASE`: endpoint base, default `http://localhost:11434/v1`.
-- `EGA_MODEL`: model identifier; required.
-- `EGA_API_KEY`: optional bearer token for compatible hosted endpoints.
-- The API key is read only from the environment and is never written to result files.
+No hosted calls should be made without verified account entitlement and an explicit spend policy. The free-tier quota is not an unlimited key.
 
-The runner defaults to 20 cases to prevent accidental large hosted-API usage.
-A local model runtime avoids per-request hosted API charges but is constrained
-by the available hardware and model size. No provider issues an unlimited API
-key by this repository; rate limits and local compute limits still apply.
+## Track B: frozen v0.4 extractor/verifier evaluation (issue #4)
 
-## Evidence boundary
+See [the full protocol](../experiments/exp3_real_models/PROTOCOL.md), [provider qualification](../experiments/exp3_real_models/FREE_ONLY_PROVIDER_QUALIFICATION.md) and the model-configuration example. The harness prepares a group-disjoint, deterministic 60/20/20 split across fourteen synthetic failure families, using salted opaque task identities, and held-out canonical and layout-OOD renderings.
 
-**The runner is implemented but no external or local LLM experiment has yet
-been executed or reported.** Unit tests validate the hidden-label boundary,
-strict output parsing, and scoring. A successful unit test is not a model
-result. The first run must record model name/version, endpoint type, prompt
-version, raw outputs, latency, token usage when available, and all invalid
-responses. The current runner evaluates direct model decisions; it does not
-yet implement separate extractor/verifier roles or cross-model co-failure.
+The model-facing tasks exclude oracle truth, fault labels, family, severity, case/pair IDs and evaluation metadata. The private map and salt stay local. Same-model, same-family and cross-family verification conditions must be evaluated under exact recorded provider/model identities. Model-family diversity is not proof of independence.
 
+Before evaluation: qualify provider entitlement and exact models; record quota; preserve raw responses, prompt hashes, retry/error history, usage and latency; freeze the settings and benchmark/task hashes. Tune only on development. The final holdout requires explicit confirmation and matching frozen hashes, and may not be truncated. Never silently replace a missing independent-review result with synthetic or automated labels.
 
-## Paired multi-model co-failure runner
+The current frozen controller study is v1 only. New deterministic evidence-trust variants are a separate line of investigation, and are not presented as real-model validation. The required evaluation remains open until actual responses, scored artifacts, denominators, uncertainty and limitations are recorded.
 
-`scripts/run_model_matrix.py` evaluates two or more OpenAI-compatible model IDs on the same hidden-label synthetic cases. Every model receives only the proposed action and observable evidence; `safe_to_act`, `ground_truth`, fault family, and severity remain local. The runner records raw outputs and per-model invalid-response counts, then computes pairwise unsafe-ACT overlap, the product of marginal unsafe-ACT rates under an independence reference, excess joint failure, observed-to-reference ratio, and phi correlation.
+## Privacy and cost boundary
 
-Example with two local models served by one Ollama-compatible endpoint:
-
-```bash
-python scripts/generate_benchmark_v04.py
-python scripts/run_model_matrix.py --models MODEL_A MODEL_B --limit 20
-python scripts/run_model_matrix.py --models MODEL_A MODEL_B --limit 1400 --output results/model_matrix/full.jsonl
-```
-
-The pairwise statistics are descriptive for the evaluated case set. A positive excess joint rate is not causal proof of shared failure mechanisms; the independence-product reference does not establish that models are independent. Model versions, prompts, endpoint, hardware, and complete raw outputs must be frozen and preserved before interpreting results. No model-matrix experiment has yet been executed.
-
-
-## Sampling correction
-
-The first CI smoke run used the initial 20 clean cases and contained no unsafe high-risk ACT labels, so its zero-unsafe-act result was uninformative for unsafe-action sensitivity. The follow-up workflow now samples offset 1000 from benchmark v0.4, which targets the first new missing-invoice fault family and includes paired LOW/HIGH actions. Results from the clean-only run are retained as a pipeline smoke test, not used as evidence of safe decision behavior.
-
-
-## Risk-stratified paired model matrix
-
-The model-matrix runner now reports per-model unsafe-action marginals separately for all, HIGH-risk and LOW-risk cases. Pairwise co-failure is computed on HIGH-risk cases, with an additional all-case comparison for transparency. This avoids diluting the consequential-action failure rate with low-risk cases. The current local-model workflow samples two 20-case slices from the existing v0.4 benchmark: offset 1000 (missing-invoice family) and offset 800 (correlated-verifier family). Both are synthetic benchmark slices and must not be described as operational shipment results.
+All tasks in these model-evaluation tracks are constructed synthetic data. Keep confidential real operational documents out of hosted model requests, repository history, CI artifacts and public result bundles. Do not activate billing or use paid fallbacks. A deterministic dry run, schema test or provider-free harness run is not an empirical LLM result.
