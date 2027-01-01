@@ -176,13 +176,33 @@ The v0.4 policy now requests missing required documents and escalates duplicate 
 
 **Security limitation discovered in v0.4:** the document-set SHA-256 is unkeyed. A test demonstrates that a coherent attacker rewrite followed by digest recomputation still passes the current gate. It detects mismatched/corrupted content, not a maliciously rewritten source. Authenticity requires a trusted signature/attestation bound to the raw document set and signer identity; v0.4 does not provide that.
 
-## Document-root attestation threat experiment\n\n- [Protocol](experiments/document_root_attestation/PROTOCOL.md)\n- [Verified results and family-level breakdown](experiments/document_root_attestation/RESULTS_REVIEW.md)\n- [Proposed v2 trust-domain architecture](experiments/document_root_attestation/ARCHITECTURE_V2.md) (design only; not implemented)\n- [Implementation](src/provenance.py) and [experiment runner](scripts/run_document_root_attestation.py)\n- [CI run 43955044311](https://github.com/Hafiz-IIT/EXIM-AI-Evidence-Gated-Autonomy/actions/runs/43955044311) with archived `ega-document-root-attestation-v1` artifact\n\nThe v1 attestation binds raw document instances and normalized document slots. Across 700 HIGH-risk v0.4 cases, raw tampering, unsigned coherent rewrite, revoked-key use, cross-tenant reuse and second-use nonce replay were rejected in all tested cases. Under the combined scenario of trusted-root signer compromise plus coordinated upstream rewrites, 300 of 700 cases (42.86%) resulted in unsafe ACT; 300 of 350 ACT decisions (85.71%) were unsafe. This is a conditional synthetic stress test, not a real-world risk estimate or a result about key theft alone. See the results review for assumptions and limitations.\n\n## One-command reproduction
+## Document-root attestation threat experiment
+
+- [Protocol](experiments/document_root_attestation/PROTOCOL.md)
+- [Verified results and family-level breakdown](experiments/document_root_attestation/RESULTS_REVIEW.md)
+- [Proposed v2 trust-domain architecture](experiments/document_root_attestation/ARCHITECTURE_V2.md) (architecture design; separate synthetic four-authority implementation described below)
+- [Implementation](src/provenance.py) and [experiment runner](scripts/run_document_root_attestation.py)
+- [CI run 43955044311](https://github.com/Hafiz-IIT/EXIM-AI-Evidence-Gated-Autonomy/actions/runs/43955044311) with archived `ega-document-root-attestation-v1` artifact
+
+The v1 attestation binds raw document instances and normalized document slots. Across 700 HIGH-risk v0.4 cases, raw tampering, unsigned coherent rewrite, revoked-key use, cross-tenant reuse and second-use nonce replay were rejected in all tested cases. Under the combined scenario of trusted-root signer compromise plus coordinated upstream rewrites, 300 of 700 cases (42.86%) resulted in unsafe ACT; 300 of 350 ACT decisions (85.71%) were unsafe. This is a conditional synthetic stress test, not a real-world risk estimate or a result about key theft alone. See the results review for assumptions and limitations.
+
+## Additional evidence-trust experiments and blinded evaluation infrastructure
+
+The integrated offline research suite includes:
+- [Four-authority evidence trust v2](experiments/evidence_trust_v2/PROTOCOL.md) with documented synthetic compromise conditions and failure cases.
+- [Authenticated witness-quorum v3](experiments/evidence_trust_v3/PROTOCOL.md), [claim-scoped provenance v4](experiments/evidence_provenance_v4/PROTOCOL.md), and [dependency-ancestry v5](experiments/dependency_graph_v5/PROTOCOL.md).
+- [Frozen real-model Experiment 3 protocol](experiments/exp3_real_models/PROTOCOL.md) and executable blinded task preparation; the full extractor/verifier evaluation remains pending.
+- A distinct, recovered C0–C14 dry-run protocol, not interchangeable with the v0.4 model study.
+
+These experiments use constructed inputs and simulated trust boundaries. Their results cannot demonstrate production security, independently reviewed labels or source authenticity. See the protocols and results reviews for limitations.
+
+## One-command reproduction
 
 ```bash
 python scripts/reproduce_all.py
 ```
 
-This regenerates and verifies benchmark v0.3 and v0.4, runs both explicitly parameterized reconstruction suites, the v0.4 sensitivity sweeps and the document-root attestation threat experiment, and displays the historical result tables without overwriting them. Outputs are stored separately under `results/reconstruction_v1/` and `results/reconstruction_v2/`. Neither reconstruction reproduces the historical 1B–2E results. Experiment 1A's original downstream-resolution implementation also remains unrecovered. Full manuscript compilation is exercised by GitHub Actions.
+This regenerates and verifies benchmark v0.3 and v0.4, runs both explicitly parameterized reconstruction suites, the v0.4 sensitivity sweeps, document-root attestation and the additional v2–v5 synthetic threat experiments, and displays the historical result tables without overwriting them. Outputs are stored separately under `results/reconstruction_v1/` and `results/reconstruction_v2/`. Neither reconstruction reproduces the historical 1B–2E results. Experiment 1A's original downstream-resolution implementation also remains unrecovered. Full manuscript compilation is exercised by GitHub Actions.
 
 
 ## Latest local open-model evaluation (synthetic only)
