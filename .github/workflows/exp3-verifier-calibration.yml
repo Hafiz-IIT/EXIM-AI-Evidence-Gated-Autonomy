@@ -7,6 +7,7 @@ on:
       - ".github/workflows/exp3-verifier-calibration.yml"
       - "experiments/exp3_real_models/verifier_calibration.py"
       - "experiments/exp3_real_models/prompts/verify_dev_v2.txt"
+      - "experiments/exp3_real_models/balanced_local_development_20270102/runs/development/**/case_results.csv"
   workflow_dispatch:
 permissions:
   contents: read
