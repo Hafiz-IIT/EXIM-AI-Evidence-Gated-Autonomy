@@ -1,0 +1,56 @@
+{
+  "protocol": "exp3-real-models-v1",
+  "models": {
+    "qwen": {
+      "provider": "Ollama local CPU (development pilot only)",
+      "base_url": "http://127.0.0.1:11434/v1",
+      "model": "qwen2.5:0.5b",
+      "family_id": "qwen2.5",
+      "api_key_env": "OLLAMA_LOCAL_TOKEN",
+      "json_mode": true,
+      "input_usd_per_1k_tokens": 0,
+      "output_usd_per_1k_tokens": 0
+    },
+    "llama": {
+      "provider": "Ollama local CPU (development pilot only)",
+      "base_url": "http://127.0.0.1:11434/v1",
+      "model": "llama3.2:1b",
+      "family_id": "llama3.2",
+      "api_key_env": "OLLAMA_LOCAL_TOKEN",
+      "json_mode": true,
+      "input_usd_per_1k_tokens": 0,
+      "output_usd_per_1k_tokens": 0
+    }
+  },
+  "conditions": [
+    {
+      "condition_id": "development_same_model",
+      "extractor_model": "qwen",
+      "verifier_models": [
+        "qwen",
+        "qwen"
+      ],
+      "holdout_only": false
+    },
+    {
+      "condition_id": "development_two_families",
+      "extractor_model": "qwen",
+      "verifier_models": [
+        "qwen",
+        "llama"
+      ],
+      "holdout_only": false
+    }
+  ],
+  "settings": {
+    "temperature": 0,
+    "max_tokens": 300,
+    "max_retries": 0,
+    "timeout_seconds": 90,
+    "seed": 42,
+    "max_preflight_estimated_cost_usd": 0
+  },
+  "freeze": {
+    "status": "not_frozen"
+  }
+}
