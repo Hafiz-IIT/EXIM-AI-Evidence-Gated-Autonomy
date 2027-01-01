@@ -7,3 +7,5 @@ Eight development cases (four safe, four unsafe) are selected deterministically 
 Conditions: Qwen/Qwen/Qwen and Qwen/Llama/Gemma. All inference is on a local CPU loopback endpoint. Model family diversity is not statistical or organizational independence. The model tags and pulled digests are recorded; no final holdout, hosted API, private data or paid fallback is used. A convenience development sample cannot support a population safety estimate. Report schema failures, conditional unsafe-case ACT rate, false blocks, and raw responses regardless of outcome. The full frozen study stays open.
 
 The optional balanced selection flag is development-only and rejects odd counts, missing strata, duplicated IDs and holdout usage. The ordinary full-split protocol remains unchanged.
+
+Actual run and analysis: [Observed results](balanced_local_development_20270102/RESULTS_REVIEW.md).
