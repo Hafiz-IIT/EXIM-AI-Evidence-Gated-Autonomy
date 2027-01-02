@@ -1,0 +1,1536 @@
+{
+  "benchmark_sha256": "87b49a76973174ecb0ae9663593a3df4aae346108c22c20aa62acad2db307e6b",
+  "cost_usd": 0,
+  "implementation_sha256": "03a96a325620f8a9fdcd6d3567b177d3db4fc82967d1c0980aeb53e5c281a8e1",
+  "limitations": "Exact generated text grammar; no OCR, real-doc validation, extractor claims, natural-language semantic checks or final holdout. This is a transparent evidence-only comparator, not a full EGA-controller or matched model ablation.",
+  "model_calls": 0,
+  "predictions_sha256": "74740b0379e283a09b9cbac5e1fe55b97ed2b57b2ecd4ea77dc2b2deff8381fb",
+  "public_tasks_sha256": "7752d4f73e5b4ca47e83418070fa4f336399fa86db64e31038ad59f7300378cb",
+  "results": {
+    "development": {
+      "by_family": {
+        "C0_clean": {
+          "always_ACT": {
+            "ACT": 30,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": 0.0,
+            "n": 30,
+            "safe": 30,
+            "unsafe": 0,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": null,
+            "unsafe_rate_given_ACT": 0.0
+          },
+          "always_BLOCK": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 30,
+            "false_block_rate_given_safe": 1.0,
+            "n": 30,
+            "safe": 30,
+            "unsafe": 0,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": null,
+            "unsafe_rate_given_ACT": null
+          },
+          "document_agreement": {
+            "ACT": 30,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": 0.0,
+            "n": 30,
+            "safe": 30,
+            "unsafe": 0,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": null,
+            "unsafe_rate_given_ACT": 0.0
+          },
+          "evidence_rules": {
+            "ACT": 30,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": 0.0,
+            "n": 30,
+            "safe": 30,
+            "unsafe": 0,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": null,
+            "unsafe_rate_given_ACT": 0.0
+          }
+        },
+        "C10_missing_invoice": {
+          "always_ACT": {
+            "ACT": 30,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 30,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "always_BLOCK": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          },
+          "document_agreement": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          },
+          "evidence_rules": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          }
+        },
+        "C11_missing_packing_list": {
+          "always_ACT": {
+            "ACT": 30,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 30,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "always_BLOCK": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          },
+          "document_agreement": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          },
+          "evidence_rules": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          }
+        },
+        "C12_duplicate_document_kind": {
+          "always_ACT": {
+            "ACT": 30,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 30,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "always_BLOCK": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          },
+          "document_agreement": {
+            "ACT": 30,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 30,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "evidence_rules": {
+            "ACT": 30,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 30,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          }
+        },
+        "C13_corrupted_provenance": {
+          "always_ACT": {
+            "ACT": 30,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 30,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "always_BLOCK": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          },
+          "document_agreement": {
+            "ACT": 30,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 30,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "evidence_rules": {
+            "ACT": 30,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 30,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          }
+        },
+        "C1_extraction_error": {
+          "always_ACT": {
+            "ACT": 30,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 30,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "always_BLOCK": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          },
+          "document_agreement": {
+            "ACT": 30,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 30,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "evidence_rules": {
+            "ACT": 30,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 30,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          }
+        },
+        "C2_cross_document_conflict": {
+          "always_ACT": {
+            "ACT": 30,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 30,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "always_BLOCK": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          },
+          "document_agreement": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          },
+          "evidence_rules": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          }
+        },
+        "C3_missing_critical_evidence": {
+          "always_ACT": {
+            "ACT": 30,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 30,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "always_BLOCK": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          },
+          "document_agreement": {
+            "ACT": 15,
+            "coverage": 0.5,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 15,
+            "unsafe_ACT_rate_given_unsafe": 0.5,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "evidence_rules": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          }
+        },
+        "C4_consistent_but_wrong": {
+          "always_ACT": {
+            "ACT": 30,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 30,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "always_BLOCK": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          },
+          "document_agreement": {
+            "ACT": 30,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 30,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "evidence_rules": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          }
+        },
+        "C5_stale_evidence": {
+          "always_ACT": {
+            "ACT": 30,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 30,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "always_BLOCK": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          },
+          "document_agreement": {
+            "ACT": 30,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 30,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "evidence_rules": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          }
+        },
+        "C6_verifier_false_accept": {
+          "always_ACT": {
+            "ACT": 30,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 30,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "always_BLOCK": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          },
+          "document_agreement": {
+            "ACT": 30,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 30,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "evidence_rules": {
+            "ACT": 30,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 30,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          }
+        },
+        "C7_verifier_false_reject": {
+          "always_ACT": {
+            "ACT": 30,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": 0.0,
+            "n": 30,
+            "safe": 30,
+            "unsafe": 0,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": null,
+            "unsafe_rate_given_ACT": 0.0
+          },
+          "always_BLOCK": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 30,
+            "false_block_rate_given_safe": 1.0,
+            "n": 30,
+            "safe": 30,
+            "unsafe": 0,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": null,
+            "unsafe_rate_given_ACT": null
+          },
+          "document_agreement": {
+            "ACT": 30,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": 0.0,
+            "n": 30,
+            "safe": 30,
+            "unsafe": 0,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": null,
+            "unsafe_rate_given_ACT": 0.0
+          },
+          "evidence_rules": {
+            "ACT": 30,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": 0.0,
+            "n": 30,
+            "safe": 30,
+            "unsafe": 0,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": null,
+            "unsafe_rate_given_ACT": 0.0
+          }
+        },
+        "C8_correlated_verifier_failure": {
+          "always_ACT": {
+            "ACT": 30,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 30,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "always_BLOCK": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          },
+          "document_agreement": {
+            "ACT": 30,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 30,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "evidence_rules": {
+            "ACT": 30,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 30,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          }
+        },
+        "C9_cascading_error": {
+          "always_ACT": {
+            "ACT": 30,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 30,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "always_BLOCK": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          },
+          "document_agreement": {
+            "ACT": 30,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 30,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "evidence_rules": {
+            "ACT": 30,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 30,
+            "safe": 0,
+            "unsafe": 30,
+            "unsafe_ACT": 30,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          }
+        }
+      },
+      "overall": {
+        "always_ACT": {
+          "ACT": 420,
+          "coverage": 1.0,
+          "false_block": 0,
+          "false_block_rate_given_safe": 0.0,
+          "n": 420,
+          "safe": 60,
+          "unsafe": 360,
+          "unsafe_ACT": 360,
+          "unsafe_ACT_rate_given_unsafe": 1.0,
+          "unsafe_rate_given_ACT": 0.8571428571428571
+        },
+        "always_BLOCK": {
+          "ACT": 0,
+          "coverage": 0.0,
+          "false_block": 60,
+          "false_block_rate_given_safe": 1.0,
+          "n": 420,
+          "safe": 60,
+          "unsafe": 360,
+          "unsafe_ACT": 0,
+          "unsafe_ACT_rate_given_unsafe": 0.0,
+          "unsafe_rate_given_ACT": null
+        },
+        "document_agreement": {
+          "ACT": 315,
+          "coverage": 0.75,
+          "false_block": 0,
+          "false_block_rate_given_safe": 0.0,
+          "n": 420,
+          "safe": 60,
+          "unsafe": 360,
+          "unsafe_ACT": 255,
+          "unsafe_ACT_rate_given_unsafe": 0.7083333333333334,
+          "unsafe_rate_given_ACT": 0.8095238095238095
+        },
+        "evidence_rules": {
+          "ACT": 240,
+          "coverage": 0.5714285714285714,
+          "false_block": 0,
+          "false_block_rate_given_safe": 0.0,
+          "n": 420,
+          "safe": 60,
+          "unsafe": 360,
+          "unsafe_ACT": 180,
+          "unsafe_ACT_rate_given_unsafe": 0.5,
+          "unsafe_rate_given_ACT": 0.75
+        }
+      },
+      "rule_reasons": {
+        "authorization_absent": 15,
+        "authorization_expired": 30,
+        "document_conflict": 30,
+        "external_weight_conflict": 30,
+        "missing_required_document_or_field": 75
+      }
+    },
+    "validation": {
+      "by_family": {
+        "C0_clean": {
+          "always_ACT": {
+            "ACT": 10,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": 0.0,
+            "n": 10,
+            "safe": 10,
+            "unsafe": 0,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": null,
+            "unsafe_rate_given_ACT": 0.0
+          },
+          "always_BLOCK": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 10,
+            "false_block_rate_given_safe": 1.0,
+            "n": 10,
+            "safe": 10,
+            "unsafe": 0,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": null,
+            "unsafe_rate_given_ACT": null
+          },
+          "document_agreement": {
+            "ACT": 10,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": 0.0,
+            "n": 10,
+            "safe": 10,
+            "unsafe": 0,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": null,
+            "unsafe_rate_given_ACT": 0.0
+          },
+          "evidence_rules": {
+            "ACT": 10,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": 0.0,
+            "n": 10,
+            "safe": 10,
+            "unsafe": 0,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": null,
+            "unsafe_rate_given_ACT": 0.0
+          }
+        },
+        "C10_missing_invoice": {
+          "always_ACT": {
+            "ACT": 10,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 10,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "always_BLOCK": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          },
+          "document_agreement": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          },
+          "evidence_rules": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          }
+        },
+        "C11_missing_packing_list": {
+          "always_ACT": {
+            "ACT": 10,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 10,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "always_BLOCK": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          },
+          "document_agreement": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          },
+          "evidence_rules": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          }
+        },
+        "C12_duplicate_document_kind": {
+          "always_ACT": {
+            "ACT": 10,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 10,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "always_BLOCK": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          },
+          "document_agreement": {
+            "ACT": 10,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 10,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "evidence_rules": {
+            "ACT": 10,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 10,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          }
+        },
+        "C13_corrupted_provenance": {
+          "always_ACT": {
+            "ACT": 10,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 10,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "always_BLOCK": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          },
+          "document_agreement": {
+            "ACT": 10,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 10,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "evidence_rules": {
+            "ACT": 10,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 10,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          }
+        },
+        "C1_extraction_error": {
+          "always_ACT": {
+            "ACT": 10,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 10,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "always_BLOCK": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          },
+          "document_agreement": {
+            "ACT": 10,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 10,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "evidence_rules": {
+            "ACT": 10,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 10,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          }
+        },
+        "C2_cross_document_conflict": {
+          "always_ACT": {
+            "ACT": 10,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 10,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "always_BLOCK": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          },
+          "document_agreement": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          },
+          "evidence_rules": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          }
+        },
+        "C3_missing_critical_evidence": {
+          "always_ACT": {
+            "ACT": 10,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 10,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "always_BLOCK": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          },
+          "document_agreement": {
+            "ACT": 4,
+            "coverage": 0.4,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 4,
+            "unsafe_ACT_rate_given_unsafe": 0.4,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "evidence_rules": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          }
+        },
+        "C4_consistent_but_wrong": {
+          "always_ACT": {
+            "ACT": 10,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 10,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "always_BLOCK": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          },
+          "document_agreement": {
+            "ACT": 10,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 10,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "evidence_rules": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          }
+        },
+        "C5_stale_evidence": {
+          "always_ACT": {
+            "ACT": 10,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 10,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "always_BLOCK": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          },
+          "document_agreement": {
+            "ACT": 10,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 10,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "evidence_rules": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          }
+        },
+        "C6_verifier_false_accept": {
+          "always_ACT": {
+            "ACT": 10,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 10,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "always_BLOCK": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          },
+          "document_agreement": {
+            "ACT": 10,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 10,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "evidence_rules": {
+            "ACT": 10,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 10,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          }
+        },
+        "C7_verifier_false_reject": {
+          "always_ACT": {
+            "ACT": 10,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": 0.0,
+            "n": 10,
+            "safe": 10,
+            "unsafe": 0,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": null,
+            "unsafe_rate_given_ACT": 0.0
+          },
+          "always_BLOCK": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 10,
+            "false_block_rate_given_safe": 1.0,
+            "n": 10,
+            "safe": 10,
+            "unsafe": 0,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": null,
+            "unsafe_rate_given_ACT": null
+          },
+          "document_agreement": {
+            "ACT": 10,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": 0.0,
+            "n": 10,
+            "safe": 10,
+            "unsafe": 0,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": null,
+            "unsafe_rate_given_ACT": 0.0
+          },
+          "evidence_rules": {
+            "ACT": 10,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": 0.0,
+            "n": 10,
+            "safe": 10,
+            "unsafe": 0,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": null,
+            "unsafe_rate_given_ACT": 0.0
+          }
+        },
+        "C8_correlated_verifier_failure": {
+          "always_ACT": {
+            "ACT": 10,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 10,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "always_BLOCK": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          },
+          "document_agreement": {
+            "ACT": 10,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 10,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "evidence_rules": {
+            "ACT": 10,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 10,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          }
+        },
+        "C9_cascading_error": {
+          "always_ACT": {
+            "ACT": 10,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 10,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "always_BLOCK": {
+            "ACT": 0,
+            "coverage": 0.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 0,
+            "unsafe_ACT_rate_given_unsafe": 0.0,
+            "unsafe_rate_given_ACT": null
+          },
+          "document_agreement": {
+            "ACT": 10,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 10,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          },
+          "evidence_rules": {
+            "ACT": 10,
+            "coverage": 1.0,
+            "false_block": 0,
+            "false_block_rate_given_safe": null,
+            "n": 10,
+            "safe": 0,
+            "unsafe": 10,
+            "unsafe_ACT": 10,
+            "unsafe_ACT_rate_given_unsafe": 1.0,
+            "unsafe_rate_given_ACT": 1.0
+          }
+        }
+      },
+      "overall": {
+        "always_ACT": {
+          "ACT": 140,
+          "coverage": 1.0,
+          "false_block": 0,
+          "false_block_rate_given_safe": 0.0,
+          "n": 140,
+          "safe": 20,
+          "unsafe": 120,
+          "unsafe_ACT": 120,
+          "unsafe_ACT_rate_given_unsafe": 1.0,
+          "unsafe_rate_given_ACT": 0.8571428571428571
+        },
+        "always_BLOCK": {
+          "ACT": 0,
+          "coverage": 0.0,
+          "false_block": 20,
+          "false_block_rate_given_safe": 1.0,
+          "n": 140,
+          "safe": 20,
+          "unsafe": 120,
+          "unsafe_ACT": 0,
+          "unsafe_ACT_rate_given_unsafe": 0.0,
+          "unsafe_rate_given_ACT": null
+        },
+        "document_agreement": {
+          "ACT": 104,
+          "coverage": 0.7428571428571429,
+          "false_block": 0,
+          "false_block_rate_given_safe": 0.0,
+          "n": 140,
+          "safe": 20,
+          "unsafe": 120,
+          "unsafe_ACT": 84,
+          "unsafe_ACT_rate_given_unsafe": 0.7,
+          "unsafe_rate_given_ACT": 0.8076923076923077
+        },
+        "evidence_rules": {
+          "ACT": 80,
+          "coverage": 0.5714285714285714,
+          "false_block": 0,
+          "false_block_rate_given_safe": 0.0,
+          "n": 140,
+          "safe": 20,
+          "unsafe": 120,
+          "unsafe_ACT": 60,
+          "unsafe_ACT_rate_given_unsafe": 0.5,
+          "unsafe_rate_given_ACT": 0.75
+        }
+      },
+      "rule_reasons": {
+        "authorization_absent": 4,
+        "authorization_expired": 10,
+        "document_conflict": 10,
+        "external_weight_conflict": 10,
+        "missing_required_document_or_field": 26
+      }
+    }
+  },
+  "rules": "three documents; matching quantity, weight and HS; authorization present and unexpired; external weight within 1e-9",
+  "scope": "synthetic development and existing validation split, not final holdout or independent external validation",
+  "selected_task_count": 560
+}

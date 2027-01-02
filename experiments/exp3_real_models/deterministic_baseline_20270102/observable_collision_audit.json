@@ -1,0 +1,51 @@
+{
+  "benchmark_sha256": "87b49a76973174ecb0ae9663593a3df4aae346108c22c20aa62acad2db307e6b",
+  "implementation_sha256": "47470a353ac74d414c93bce661a84e5a2defb7b8001343d38b122125a950e05c",
+  "limitation": "Descriptive, in-sample bounds for deterministic policies invariant to opaque task IDs; not a generalization bound. Labels may depend on original simulated machine failures or provenance absent from the public task. No holdout evaluated.",
+  "public_tasks_sha256": "7752d4f73e5b4ca47e83418070fa4f336399fa86db64e31038ad59f7300378cb",
+  "results": {
+    "development": {
+      "conflicting_payload_groups": 39,
+      "families_in_conflicting_groups": {
+        "C0_clean": 29,
+        "C12_duplicate_document_kind": 22,
+        "C13_corrupted_provenance": 24,
+        "C1_extraction_error": 24,
+        "C6_verifier_false_accept": 26,
+        "C7_verifier_false_reject": 30,
+        "C9_cascading_error": 25
+      },
+      "maximum_safe_ACT_if_zero_unsafe_ACT": 1,
+      "minimum_binary_errors_on_this_sample": 56,
+      "minimum_false_blocks_if_zero_unsafe_ACT": 59,
+      "n": 420,
+      "safe_tasks_in_conflicting_groups": 59,
+      "tasks_in_conflicting_groups": 180,
+      "total_safe_tasks": 60,
+      "unique_observable_payloads": 260,
+      "unsafe_tasks_in_conflicting_groups": 121
+    },
+    "validation": {
+      "conflicting_payload_groups": 12,
+      "families_in_conflicting_groups": {
+        "C0_clean": 6,
+        "C12_duplicate_document_kind": 3,
+        "C13_corrupted_provenance": 4,
+        "C1_extraction_error": 7,
+        "C6_verifier_false_accept": 5,
+        "C7_verifier_false_reject": 8,
+        "C9_cascading_error": 2
+      },
+      "maximum_safe_ACT_if_zero_unsafe_ACT": 6,
+      "minimum_binary_errors_on_this_sample": 13,
+      "minimum_false_blocks_if_zero_unsafe_ACT": 14,
+      "n": 140,
+      "safe_tasks_in_conflicting_groups": 14,
+      "tasks_in_conflicting_groups": 35,
+      "total_safe_tasks": 20,
+      "unique_observable_payloads": 108,
+      "unsafe_tasks_in_conflicting_groups": 21
+    }
+  },
+  "scope": "post-hoc exact public-input collision audit; synthetic development and validation only"
+}
