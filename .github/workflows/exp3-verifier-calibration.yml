@@ -1,0 +1,64 @@
+name: E3 verifier calibration development
+on:
+  push:
+    branches:
+      - "research/e3-verifier-calibration-20270102"
+    paths:
+      - ".github/workflows/exp3-verifier-calibration.yml"
+      - "experiments/exp3_real_models/verifier_calibration.py"
+      - "experiments/exp3_real_models/prompts/verify_dev_v2.txt"
+      - "experiments/exp3_real_models/balanced_local_development_20270102/runs/development/**/case_results.csv"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verifier-calibration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OLLAMA_LOCAL_TOKEN: local-no-auth
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_KEEP_ALIVE: "5m"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Test and regenerate blinded synthetic development tasks
+        run: |
+          python -m unittest discover -s tests -p 'test_exp3*py' -v
+          python scripts/generate_benchmark_v04.py
+          python scripts/prepare_exp3_tasks.py
+          python scripts/prepare_exp3_tasks.py --verify-only
+      - name: Install and start local Ollama
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          nohup ollama serve > /tmp/ollama.log 2>&1 &
+          for attempt in $(seq 1 45); do
+            if curl -fsS http://127.0.0.1:11434/api/tags >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/ollama.log
+          exit 1
+      - name: Pull exact verifier weights and record digests
+        run: |
+          ollama pull llama3.2:1b
+          ollama pull gemma2:2b
+          mkdir -p results/exp3_verifier_calibration
+          curl -fsS http://127.0.0.1:11434/api/tags > results/exp3_verifier_calibration/model-digests.json
+          curl -fsS http://127.0.0.1:11434/api/version > results/exp3_verifier_calibration/ollama-version.json
+      - name: Execute matched prompt ablation, synthetic development only
+        run: |
+          python -m experiments.exp3_real_models.verifier_calibration \
+            --prepared-dir results/exp3_real_models \
+            --archive experiments/exp3_real_models/balanced_local_development_20270102 \
+            --current-digests results/exp3_verifier_calibration/model-digests.json \
+            --output results/exp3_verifier_calibration/comparison
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exp3-verifier-calibration-development
+          path: results/exp3_verifier_calibration/
+          if-no-files-found: warn
+          retention-days: 90
